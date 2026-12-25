@@ -1,0 +1,85 @@
+{
+  "database": "(default)",
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "after_mutation": {
+      "ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "create_snapshot": {
+      "status": "ok"
+    },
+    "drop_snapshot": {
+      "remaining": [],
+      "status": "ok"
+    },
+    "initial": {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "list_describe": {
+      "details": [
+        {
+          "collection_name": "demo_snap_probe",
+          "create_ts": 471331917755318284,
+          "name": "snap_probe_1",
+          "partition_names": [
+            "_default"
+          ],
+          "s3_location": "minio://minio:9000/a-bucket/files/snapshots/471331914020291625/metadata/471331914021532682.json"
+        }
+      ],
+      "names": [
+        "snap_probe_1"
+      ],
+      "status": "ok"
+    },
+    "pin": {
+      "pin_id": 6484138680524646839,
+      "status": "ok"
+    },
+    "restore": {
+      "final_state": "RestoreSnapshotJobInfo(job_id=471331914021572763, snapshot_name='snap_probe_1', db_name='default', collection_name='demo_snap_restored', state='RestoreSnapshotCompleted', progress=100, reason='', start_time=1797988589968, time_cost=5756)",
+      "job_id": 471331914021572763,
+      "restored_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "ok"
+    },
+    "unpin": {
+      "pin_id": 6484138680524646839,
+      "status": "ok"
+    }
+  },
+  "uri": "http://127.0.0.1:29530"
+}

@@ -1,0 +1,301 @@
+{
+  "labels": [
+    "BlogDemo17Entity",
+    "BlogDemo17Rel"
+  ],
+  "status": "done",
+  "steps": {
+    "answers": {
+      "Q1": {
+        "expected": [
+          "存储组"
+        ],
+        "graph_entities": [
+          "Compaction",
+          "DataNode",
+          "Delta Log",
+          "MinIO",
+          "MixCoord",
+          "QueryNode",
+          "SRE 组",
+          "Snapshot",
+          "Storage V3",
+          "StreamingNode",
+          "etcd",
+          "升级 checklist",
+          "存储组",
+          "存储设计稿",
+          "星海数据平台",
+          "检索优化稿",
+          "检索组",
+          "监控手册"
+        ],
+        "graph_hit": [
+          "存储组"
+        ],
+        "graph_paths": [
+          "DataNode -依赖-> RocksMQ",
+          "DataNode -写入-> MinIO",
+          "Delta Log -由...物化-> Compaction",
+          "MixCoord -管理-> DataNode",
+          "MixCoord -管理-> StreamingNode",
+          "QueryNode -依赖-> MinIO",
+          "Snapshot -依赖-> Storage V3",
+          "Storage V3 -使用-> MinIO",
+          "StreamingNode -依赖-> etcd",
+          "StreamingNode -写入-> RocksMQ",
+          "升级 checklist -由...维护-> SRE 组",
+          "存储设计稿 -由...维护-> 存储组",
+          "存储设计稿 -说明-> Delta Log",
+          "存储设计稿 -说明-> MinIO",
+          "存储设计稿 -说明-> Storage V3",
+          "星海数据平台 -包含-> SRE 组",
+          "星海数据平台 -包含-> 存储组",
+          "星海数据平台 -包含-> 检索组",
+          "检索优化稿 -由...维护-> 检索组",
+          "监控手册 -由...维护-> SRE 组"
+        ],
+        "graph_recall": 1.0,
+        "graph_seeds": [
+          "存储设计稿",
+          "星海数据平台",
+          "RocksMQ"
+        ],
+        "hop_type": "single_hop",
+        "question": "谁维护存储设计稿？",
+        "vector_hit": [],
+        "vector_recall": 0.0,
+        "vector_top5": [
+          "存储设计稿",
+          "星海数据平台",
+          "RocksMQ",
+          "GraphRAG",
+          "Storage V3"
+        ]
+      },
+      "Q2": {
+        "expected": [
+          "存储设计稿"
+        ],
+        "graph_entities": [
+          "DataNode",
+          "Delta Log",
+          "MinIO",
+          "MixCoord",
+          "QueryNode",
+          "RRF",
+          "Snapshot",
+          "StreamingNode",
+          "etcd",
+          "升级 checklist",
+          "存储组",
+          "存储设计稿",
+          "检索优化稿"
+        ],
+        "graph_hit": [
+          "存储设计稿"
+        ],
+        "graph_paths": [
+          "DataNode -依赖-> RocksMQ",
+          "DataNode -写入-> MinIO",
+          "GraphRAG -使用-> RRF",
+          "MixCoord -管理-> DataNode",
+          "MixCoord -管理-> StreamingNode",
+          "QueryNode -依赖-> MinIO",
+          "Snapshot -依赖-> Storage V3",
+          "Storage V3 -使用-> MinIO",
+          "StreamingNode -依赖-> etcd",
+          "StreamingNode -写入-> RocksMQ",
+          "升级 checklist -说明-> Snapshot",
+          "存储设计稿 -由...维护-> 存储组",
+          "存储设计稿 -说明-> Delta Log",
+          "存储设计稿 -说明-> MinIO",
+          "存储设计稿 -说明-> Storage V3",
+          "检索优化稿 -说明-> RRF"
+        ],
+        "graph_recall": 1.0,
+        "graph_seeds": [
+          "Storage V3",
+          "RocksMQ",
+          "GraphRAG"
+        ],
+        "hop_type": "single_hop",
+        "question": "Storage V3 在哪份文档里说明？",
+        "vector_hit": [],
+        "vector_recall": 0.0,
+        "vector_top5": [
+          "Storage V3",
+          "RocksMQ",
+          "GraphRAG",
+          "etcd",
+          "检索组"
+        ]
+      },
+      "Q3": {
+        "expected": [
+          "SRE 组",
+          "升级 checklist",
+          "监控手册"
+        ],
+        "graph_entities": [
+          "DataNode",
+          "MinIO",
+          "MixCoord",
+          "Proxy",
+          "QueryNode",
+          "RocksMQ",
+          "SRE 组",
+          "Storage V3",
+          "StreamingNode",
+          "etcd",
+          "升级 checklist",
+          "存储设计稿",
+          "检索优化稿"
+        ],
+        "graph_hit": [
+          "SRE 组",
+          "升级 checklist"
+        ],
+        "graph_paths": [
+          "DataNode -依赖-> RocksMQ",
+          "DataNode -写入-> MinIO",
+          "MixCoord -管理-> DataNode",
+          "MixCoord -管理-> QueryNode",
+          "MixCoord -管理-> StreamingNode",
+          "Proxy -依赖-> etcd",
+          "Proxy -路由到-> MixCoord",
+          "Proxy -路由到-> QueryNode",
+          "QueryNode -依赖-> MinIO",
+          "QueryNode -依赖-> etcd",
+          "Snapshot -依赖-> Storage V3",
+          "Storage V3 -使用-> MinIO",
+          "StreamingNode -依赖-> etcd",
+          "StreamingNode -写入-> RocksMQ",
+          "升级 checklist -由...维护-> SRE 组",
+          "升级 checklist -说明-> MixCoord",
+          "升级 checklist -说明-> Snapshot",
+          "存储设计稿 -说明-> Storage V3",
+          "检索优化稿 -说明-> QueryNode"
+        ],
+        "graph_recall": 0.667,
+        "graph_seeds": [
+          "Snapshot",
+          "RocksMQ",
+          "etcd"
+        ],
+        "hop_type": "multi_hop",
+        "question": "维护 Snapshot 相关文档的团队还维护哪些文档？",
+        "vector_hit": [],
+        "vector_recall": 0.0,
+        "vector_top5": [
+          "Snapshot",
+          "RocksMQ",
+          "etcd",
+          "DataNode",
+          "星海数据平台"
+        ]
+      },
+      "Q4": {
+        "expected": [
+          "MinIO",
+          "存储组",
+          "存储设计稿"
+        ],
+        "graph_entities": [
+          "DataNode",
+          "HNSW",
+          "MinIO",
+          "MixCoord",
+          "Proxy",
+          "RRF",
+          "Storage V3",
+          "StreamingNode",
+          "etcd",
+          "升级 checklist",
+          "存储设计稿",
+          "检索优化稿",
+          "检索组"
+        ],
+        "graph_hit": [
+          "MinIO",
+          "存储设计稿"
+        ],
+        "graph_paths": [
+          "DataNode -写入-> MinIO",
+          "MixCoord -管理-> DataNode",
+          "MixCoord -管理-> QueryNode",
+          "MixCoord -管理-> StreamingNode",
+          "Proxy -依赖-> etcd",
+          "Proxy -路由到-> MixCoord",
+          "Proxy -路由到-> QueryNode",
+          "QueryNode -依赖-> MinIO",
+          "QueryNode -依赖-> etcd",
+          "Storage V3 -使用-> MinIO",
+          "StreamingNode -依赖-> etcd",
+          "升级 checklist -说明-> MixCoord",
+          "存储设计稿 -说明-> MinIO",
+          "检索优化稿 -由...维护-> 检索组",
+          "检索优化稿 -说明-> HNSW",
+          "检索优化稿 -说明-> QueryNode",
+          "检索优化稿 -说明-> RRF"
+        ],
+        "graph_recall": 0.667,
+        "graph_seeds": [
+          "QueryNode",
+          "社区-检索",
+          "社区-存储"
+        ],
+        "hop_type": "multi_hop",
+        "question": "QueryNode 依赖的组件中哪些由存储组维护？",
+        "vector_hit": [],
+        "vector_recall": 0.0,
+        "vector_top5": [
+          "QueryNode",
+          "社区-检索",
+          "社区-存储",
+          "社区-图谱",
+          "RocksMQ"
+        ]
+      }
+    },
+    "cleanup": {
+      "labels_after": [
+        "Ingredient",
+        "Nutrient",
+        "Population",
+        "Symptom",
+        "Taboo"
+      ],
+      "labels_before": [
+        "Ingredient",
+        "Nutrient",
+        "Population",
+        "Symptom",
+        "Taboo"
+      ],
+      "tagged_nodes_remaining": 0,
+      "untagged_nodes_after": 1458,
+      "untagged_nodes_before": 1458
+    },
+    "milvus_setup": {
+      "communities": 4,
+      "entities": 26,
+      "relations": 34,
+      "rows": 30
+    },
+    "neo4j_setup": {
+      "nodes": 26,
+      "pre_existing_labels": [
+        "Ingredient",
+        "Nutrient",
+        "Population",
+        "Symptom",
+        "Taboo"
+      ],
+      "pre_existing_untagged_nodes": 1458,
+      "relationships": 34,
+      "version": "5.26.32"
+    }
+  },
+  "tag": "milvus-blog-s4-20261224"
+}

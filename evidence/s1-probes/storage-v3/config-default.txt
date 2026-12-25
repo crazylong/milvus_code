@@ -1,0 +1,4 @@
+1256-        enabled: true # enable split by average size policy in storage v2
+1257-        threshold: 1024 # split by average size policy threshold(in bytes) in storage v2
+1258:    useLoonFFI: false
+1259-    enableGrowingSourceFlush: false # enable flushing growing segment payload from QueryNode growing source through StorageV3 manifest path

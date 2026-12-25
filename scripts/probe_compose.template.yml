@@ -1,0 +1,107 @@
+# Temporary probe instance compose template (rendered per tag under
+# /opt/tmp/milvus-probe/<tag>/docker-compose.yml by scripts/probe_instance.sh).
+# Derived from the main /opt/db/milvus/docker-compose.yml without touching it:
+# project name = probe-<tag>, container names prefixed probe-<tag>-,
+# image tag, host ports and volume dir are parameterised, and the network is
+# isolated per tag.
+services:
+  etcd:
+    container_name: probe-${TAG}-etcd
+    restart: unless-stopped
+    image: quay.io/coreos/etcd:v3.5.25
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    volumes:
+      - ${PROBE_DIR}/volumes/etcd:/etcd
+    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    ports:
+      - "${ETCD_CLIENT_PORT}:2379"
+      - "${ETCD_PEER_PORT}:2380"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  minio:
+    container_name: probe-${TAG}-minio
+    restart: unless-stopped
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - ${PROBE_DIR}/volumes/minio:/minio_data
+    command: minio server /minio_data --console-address ":9001"
+    ports:
+      - "${MINIO_API_PORT}:9000"
+      - "${MINIO_CONSOLE_PORT}:9001"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  milvus-volume-init:
+    container_name: probe-${TAG}-volume-init
+    image: ${PROBE_IMAGE}
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        if id -u milvus >/dev/null 2>&1; then
+          uid="$$(id -u milvus)"
+          gid="$$(id -g milvus)"
+        else
+          uid="0"
+          gid="0"
+        fi
+        chown -R "$${uid}:$${gid}" /var/lib/milvus
+    volumes:
+      - ${PROBE_DIR}/volumes/milvus:/var/lib/milvus
+
+  standalone:
+    container_name: probe-${TAG}-standalone
+    restart: unless-stopped
+    image: ${PROBE_IMAGE}
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      MINIO_REGION: us-east-1
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    volumes:
+      - ${PROBE_DIR}/volumes/milvus:/var/lib/milvus
+      - ${PROBE_DIR}/user.yaml:/milvus/configs/user.yaml:ro
+    ports:
+      - "${MILVUS_GRPC_PORT}:19530"
+      - "${MILVUS_HEALTH_PORT}:9091"
+    mem_limit: 4g
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      start_period: 60s
+      timeout: 10s
+      retries: 12
+    depends_on:
+      milvus-volume-init:
+        condition: service_completed_successfully
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+networks:
+  default:
+    name: probe_${TAG}_net

@@ -1,0 +1,71 @@
+{
+  "bucket": "demo-ext-parquet",
+  "collection": "demo_ext_probe",
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "create_collection": {
+      "external_source": "s3://demo-ext-parquet/data/",
+      "status": "ok"
+    },
+    "describe": {
+      "external_source": "s3://demo-ext-parquet/data/",
+      "keys": [
+        "aliases",
+        "auto_id",
+        "collection_id",
+        "collection_name",
+        "consistency_level",
+        "consistency_level_name",
+        "created_timestamp",
+        "description",
+        "enable_dynamic_field",
+        "enable_namespace",
+        "external_source",
+        "external_spec",
+        "fields",
+        "functions",
+        "num_partitions",
+        "num_shards",
+        "properties",
+        "schema_version",
+        "update_timestamp"
+      ]
+    },
+    "drop_collection": "ok",
+    "load": "ok",
+    "query_after_refresh": {
+      "count": 7,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "query_initial": {
+      "count": 0,
+      "ids": []
+    },
+    "readonly_insert": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=insert operation is not supported for external collection demo_ext_probe: invalid parameter)>",
+      "status": "rejected"
+    },
+    "refresh_after_update": {
+      "job_id": 471331938329931098,
+      "state": "RefreshExternalCollectionJobInfo(job_id=471331938329931098, collection_name='demo_ext_probe', state='RefreshCompleted', progress=100, reason='', external_source='s3://demo-ext-parquet/data/', start_time=1797988769720, end_time=1797988769898, external_spec='{\"extfs\":{\"access_key_id\":\"***\",\"access_key_value\":\"***\",\"cloud_provider\":\"minio\",\"endpoint_url\":\"http://minio:9000\",\"region\":\"us-east-1\",\"use_ssl\":\"false\"},\"format\":\"parquet\"}')"
+    },
+    "refresh_initial": {
+      "job_id": 471331938328431053,
+      "state": "RefreshExternalCollectionJobInfo(job_id=471331938328431053, collection_name='demo_ext_probe', state='RefreshCompleted', progress=100, reason='', external_source='s3://demo-ext-parquet/data/', start_time=1797988764542, end_time=1797988768697, external_spec='{\"extfs\":{\"access_key_id\":\"***\",\"access_key_value\":\"***\",\"cloud_provider\":\"minio\",\"endpoint_url\":\"http://minio:9000\",\"region\":\"us-east-1\",\"use_ssl\":\"false\"},\"format\":\"parquet\"}')"
+    },
+    "search_initial": [],
+    "upload_bucket": "Bucket created successfully `probe/demo-ext-parquet`.",
+    "upload_part0": "`/tmp/part-000.parquet` -> `probe/demo-ext-parquet/data/part-000.parquet`\nTotal: 1.20 KiB, Transferred: 1.20 KiB, Speed: 84.57 KiB/s",
+    "upload_part1": "`/tmp/part-001.parquet` -> `probe/demo-ext-parquet/data/part-001.parquet`\nTotal: 1.15 KiB, Transferred: 1.15 KiB, Speed: 96.69 KiB/s"
+  },
+  "uri": "http://127.0.0.1:29530"
+}

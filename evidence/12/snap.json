@@ -1,0 +1,78 @@
+{
+  "mode": "snap",
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "after_mutation": {
+      "ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "drop_and_gc_note": {
+      "note": "GC 为后台异步；仅记录 5 秒后的对象数，不推算回收延迟",
+      "remaining_snapshots": [],
+      "snapshot_object_lines_5s_after_drop": 0,
+      "snapshot_object_lines_before_drop": 2
+    },
+    "initial": {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "list_describe": {
+      "details": [
+        {
+          "collection_name": "demo_12_snapshot_src",
+          "create_ts": 471356710308544515,
+          "name": "snap_article_12",
+          "partition_names": [
+            "_default"
+          ],
+          "s3_location": "minio://minio:9000/a-bucket/files/snapshots/471334137023872243/metadata/471334137025113302.json"
+        }
+      ],
+      "names": [
+        "snap_article_12"
+      ]
+    },
+    "pin_unpin": {
+      "pin_id": 1162486713109381841,
+      "status": "ok"
+    },
+    "restore": {
+      "job_id": 471334137025153383,
+      "restored_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "state": "RestoreSnapshotJobInfo(job_id=471334137025153383, snapshot_name='snap_article_12', db_name='default', collection_name='demo_12_snapshot_restored', state='RestoreSnapshotCompleted', progress=100, reason='', start_time=1798083166090, time_cost=5723)"
+    }
+  },
+  "uri": "http://127.0.0.1:29530"
+}

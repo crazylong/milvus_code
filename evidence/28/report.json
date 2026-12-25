@@ -1,0 +1,139 @@
+{
+  "cleanup": {
+    "collections_left": []
+  },
+  "steps": {
+    "add_texts": {
+      "count": 10,
+      "elapsed_ms": 3421.2,
+      "embed_calls": 1,
+      "ids_head": [
+        "471307337646428298",
+        "471307337646428299",
+        "471307337646428300"
+      ],
+      "tokens": 197
+    },
+    "expr_filter": {
+      "attempts": [
+        {
+          "categories": [
+            "storage",
+            "storage"
+          ],
+          "elapsed_ms": 290.95,
+          "expr": "category == \"storage\"",
+          "status": "ok",
+          "texts": [
+            "快照是某个时间点的只读视图，不能替代独立备份。",
+            "Milvus 的 Storage V3 默认关闭 useLoonFFI，开启后文本字段以 Parquet 落盘。"
+          ]
+        }
+      ],
+      "used_expr": "category == \"storage\""
+    },
+    "native_compare": {
+      "embed_calls_total": 5,
+      "lc_top3_texts": [
+        "开启 RBAC 后未授权用户建表会返回 PERMISSION_DENIED。",
+        "升级完成后先验证基础查询，再开启 Storage V3 并复测延迟。",
+        "快照是某个时间点的只读视图，不能替代独立备份。"
+      ],
+      "native_top3": [
+        {
+          "category": "governance",
+          "distance": 0.657097,
+          "pk": "471307337646428304",
+          "text": "开启 RBAC 后未授权用户建表会返回 PERMISSION_DENIED。"
+        },
+        {
+          "category": "upgrade",
+          "distance": 0.505578,
+          "pk": "471307337646428307",
+          "text": "升级完成后先验证基础查询，再开启 Storage V3 并复测延迟。"
+        },
+        {
+          "category": "storage",
+          "distance": 0.481863,
+          "pk": "471307337646428299",
+          "text": "快照是某个时间点的只读视图，不能替代独立备份。"
+        }
+      ],
+      "texts_equal": true,
+      "tokens_total": 237
+    },
+    "retriever": {
+      "categories": [
+        "governance",
+        "upgrade"
+      ],
+      "elapsed_ms": 176.48,
+      "embed_calls_delta": 1,
+      "k": 2,
+      "texts": [
+        "开启 RBAC 后未授权用户建表会返回 PERMISSION_DENIED。",
+        "升级完成后先验证基础查询，再开启 Storage V3 并复测延迟。"
+      ]
+    },
+    "schema": {
+      "fields": [
+        "text",
+        "pk",
+        "vector",
+        "category",
+        "score"
+      ],
+      "indexes": {
+        "vector": {
+          "field_name": "vector",
+          "index_type": "FLAT",
+          "metric_type": "COSINE",
+          "nlist": null
+        }
+      },
+      "row_count": 10
+    },
+    "similarity_search": {
+      "elapsed_ms": 284.07,
+      "embed_calls_delta": 1,
+      "hits": [
+        {
+          "metadata": {
+            "category": "governance",
+            "pk": 471307337646428304,
+            "score": 0.84
+          },
+          "score": 0.657097,
+          "text": "开启 RBAC 后未授权用户建表会返回 PERMISSION_DENIED。"
+        },
+        {
+          "metadata": {
+            "category": "upgrade",
+            "pk": 471307337646428307,
+            "score": 0.77
+          },
+          "score": 0.505578,
+          "text": "升级完成后先验证基础查询，再开启 Storage V3 并复测延迟。"
+        },
+        {
+          "metadata": {
+            "category": "storage",
+            "pk": 471307337646428299,
+            "score": 0.82
+          },
+          "score": 0.481863,
+          "text": "快照是某个时间点的只读视图，不能替代独立备份。"
+        }
+      ],
+      "k": 3,
+      "query": "开启鉴权后普通用户建表会怎样"
+    }
+  },
+  "versions": {
+    "langchain": "1.7.1",
+    "langchain-core": "1.9.6",
+    "langchain-milvus": "0.4.0",
+    "openai": "3.74.1",
+    "pymilvus": "3.0.5"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "probe",
+  "status": "done",
+  "steps": {
+    "healthz": "OK",
+    "normal_collection": {
+      "status": "ok",
+      "top1_id": 1
+    },
+    "rss": {
+      "metric": "process_resident_memory_bytes",
+      "value": 458129408
+    },
+    "text_collection": {
+      "readback": [
+        {
+          "body": "hello storage v3",
+          "id": 1
+        }
+      ],
+      "status": "ok"
+    },
+    "user_yaml": "common:\n  storage:\n    useLoonFFI: true"
+  }
+}

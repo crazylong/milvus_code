@@ -1,0 +1,18 @@
+2026-12-23 09:12:43,200 [ERROR][_log_rpc_error]: RPC error: [create_collection], <MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>, <elapsed:2.5ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 456, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 516, in create_collection
+    check_status(status)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/utils.py", line 76, in check_status
+    raise MilvusException.from_status(status)
+pymilvus.exceptions.MilvusException: <MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>
+ (decorators.py:472)

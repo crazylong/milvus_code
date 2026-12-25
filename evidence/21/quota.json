@@ -1,0 +1,33 @@
+{
+  "stage": "quota",
+  "steps": {
+    "config": "{\"configs\":[{\"key\":\"quotaAndLimits.forceDenyAllDDL\",\"value\":\"true\",\"source\":\"FileSource\"},{\"key\":\"common.security.authorizationEnabled\",\"value\":\"true\",\"source\":\"FileSource\"}]}",
+    "create_collection_denied_by_quota": {
+      "error": "MilvusException: <MilvusException: (code=9, message=quota exceeded[reason=rate type: DDLCollection])>",
+      "status": "error"
+    },
+    "healthz": "OK",
+    "metrics": {
+      "line_count": 12639,
+      "sample": {
+        "go_goroutines": [
+          "go_goroutines 625"
+        ],
+        "milvus_proxy_req_count": [
+          "milvus_proxy_req_count{cause=\"\",collection_name=\"\",db_name=\"\",function_name=\"Connect\",node_id=\"2\",rg=\"\",status=\"success\"} 2",
+          "milvus_proxy_req_count{cause=\"\",collection_name=\"\",db_name=\"\",function_name=\"Connect\",node_id=\"2\",rg=\"\",status=\"total\"} 2"
+        ],
+        "milvus_querynode_entity_num": [
+          "milvus_querynode_entity_num{collection_id=\"471358482923914287\",collection_name=\"demo_21_prod_probe\",db_name=\"default\",node_id=\"2\",segment_state=\"Growing\"} 0",
+          "milvus_querynode_entity_num{collection_id=\"471358482923914287\",collection_name=\"demo_21_prod_probe\",db_name=\"default\",node_id=\"2\",segment_state=\"Sealed\"} 11"
+        ],
+        "process_resident_memory_bytes": [
+          "process_resident_memory_bytes 6.07440896e+08"
+        ]
+      }
+    },
+    "server_version": "3.0.7"
+  },
+  "timestamp_utc": "2026-12-24T05:26:33.425307+00:00",
+  "uri": "http://127.0.0.1:29530"
+}

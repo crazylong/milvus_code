@@ -1,0 +1,187 @@
+{
+  "batch": 200,
+  "collection": "demo_03_minimal_crud",
+  "dim": 128,
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "rows": 1000,
+  "seed": 20261223,
+  "status": "done",
+  "steps": {
+    "connect": {
+      "database": "demo_blog",
+      "server_version": "3.0.7"
+    },
+    "create_schema": {
+      "elapsed_ms": 1570.71,
+      "fields": [
+        "id:INT64(pk)",
+        "vec:FLOAT_VECTOR(128)",
+        "title:VARCHAR(64)",
+        "category:VARCHAR(32,nullable)",
+        "score:FLOAT(nullable)"
+      ],
+      "index": "vec AUTOINDEX COSINE"
+    },
+    "delete": {
+      "elapsed_ms": 2.79,
+      "filter": "id in [0, 1, 2]",
+      "query_deleted_ids": [],
+      "top3_after": [
+        {
+          "distance": 0.818409,
+          "id": 454,
+          "title": "demo-doc-0454"
+        },
+        {
+          "distance": 0.813702,
+          "id": 247,
+          "title": "demo-doc-0247"
+        },
+        {
+          "distance": 0.808373,
+          "id": 422,
+          "title": "demo-doc-0422"
+        }
+      ]
+    },
+    "error_cases": {
+      "dimension_mismatch": {
+        "error_type": "MilvusException",
+        "message": "<MilvusException: (code=1100, message=the length(64) of float data should divide the dim(128): invalid parameter)>",
+        "status": "error"
+      },
+      "metric_mismatch": {
+        "error_type": "MilvusException",
+        "message": "<MilvusException: (code=1100, message=failed to search: fail to search on QueryNode 4: worker(4) query failed: metric type not match: invalid parameter[expected=COSINE][actual=L2])>",
+        "status": "error"
+      },
+      "params_ignored_control": {
+        "elapsed_ms": 6.01,
+        "note": "params 中的 metric_type 未触发服务端校验，仍按 COSINE 返回结果",
+        "status": "ok",
+        "top1_distance": 0.818409
+      }
+    },
+    "filtered_search": [
+      {
+        "category": "storage",
+        "distance": 1.0,
+        "id": 0
+      },
+      {
+        "category": "storage",
+        "distance": 0.790856,
+        "id": 660
+      },
+      {
+        "category": "storage",
+        "distance": 0.787229,
+        "id": 70
+      }
+    ],
+    "flush_load": {
+      "flush_ms": 1513.11,
+      "load_ms": 5.61,
+      "load_state": "{'state': <LoadState: Loaded>}",
+      "stats": {
+        "row_count": 1000
+      }
+    },
+    "insert": {
+      "batches": [
+        {
+          "count": 200,
+          "elapsed_ms": 16.98,
+          "from_id": 0
+        },
+        {
+          "count": 200,
+          "elapsed_ms": 10.35,
+          "from_id": 200
+        },
+        {
+          "count": 200,
+          "elapsed_ms": 12.58,
+          "from_id": 400
+        },
+        {
+          "count": 200,
+          "elapsed_ms": 9.07,
+          "from_id": 600
+        },
+        {
+          "count": 200,
+          "elapsed_ms": 9.06,
+          "from_id": 800
+        }
+      ],
+      "total": 1000
+    },
+    "query": {
+      "by_category_limit3": [
+        {
+          "category": "storage",
+          "id": 0,
+          "score": 0.0,
+          "title": "demo-doc-0000"
+        },
+        {
+          "category": "storage",
+          "id": 5,
+          "score": 0.05000000074505806,
+          "title": "demo-doc-0005"
+        },
+        {
+          "category": "storage",
+          "id": 10,
+          "score": 0.10000000149011612,
+          "title": "demo-doc-0010"
+        }
+      ],
+      "by_pk": [
+        {
+          "category": "storage",
+          "id": 0,
+          "score": 0.0,
+          "title": "demo-doc-0000"
+        }
+      ]
+    },
+    "search": {
+      "elapsed_ms": 5.22,
+      "top5": [
+        {
+          "category": "storage",
+          "distance": 1.0,
+          "id": 0,
+          "title": "demo-doc-0000"
+        },
+        {
+          "category": "upgrade",
+          "distance": 0.818409,
+          "id": 454,
+          "title": "demo-doc-0454"
+        },
+        {
+          "category": "schema",
+          "distance": 0.813702,
+          "id": 247,
+          "title": "demo-doc-0247"
+        },
+        {
+          "category": "schema",
+          "distance": 0.808373,
+          "id": 422,
+          "title": "demo-doc-0422"
+        },
+        {
+          "category": "upgrade",
+          "distance": 0.806018,
+          "id": 314,
+          "title": "demo-doc-0314"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+date_utc=2026-12-22T22:31:28Z
+host=aliyun
+service=temp probe instance probe-v304 (T0.11)
+image=milvusdb/milvus:v3.0.4
+endpoint=http://127.0.0.1:29530 db=(default)
+command=MILVUS_URI=http://127.0.0.1:29530 MILVUS_DB= /opt/envs/milvus/bin/python experiments/01_hello_milvus.py

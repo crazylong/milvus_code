@@ -1,0 +1,118 @@
+{
+  "all_rows_hash_ok": true,
+  "articles": 22,
+  "evidence_dir_checks": {
+    "01": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "02": {
+      "checked": 9,
+      "failed": [],
+      "ok": true
+    },
+    "03": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "04": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "05": {
+      "checked": 6,
+      "failed": [],
+      "ok": true
+    },
+    "06": {
+      "checked": 4,
+      "failed": [],
+      "ok": true
+    },
+    "07": {
+      "checked": 7,
+      "failed": [],
+      "ok": true
+    },
+    "08": {
+      "checked": 3,
+      "failed": [],
+      "ok": true
+    },
+    "09": {
+      "checked": 10,
+      "failed": [],
+      "ok": true
+    },
+    "10": {
+      "checked": 3,
+      "failed": [],
+      "ok": true
+    },
+    "11": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "12": {
+      "checked": 3,
+      "failed": [],
+      "ok": true
+    },
+    "13": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "14": {
+      "checked": 2,
+      "failed": [],
+      "ok": true
+    },
+    "15": {
+      "checked": 5,
+      "failed": [],
+      "ok": true
+    },
+    "16": {
+      "checked": 3,
+      "failed": [],
+      "ok": true
+    },
+    "17": {
+      "checked": 3,
+      "failed": [],
+      "ok": true
+    },
+    "18": {
+      "checked": 9,
+      "failed": [],
+      "ok": true
+    },
+    "19": {
+      "checked": 8,
+      "failed": [],
+      "ok": true
+    },
+    "20": {
+      "checked": 4,
+      "failed": [],
+      "ok": true
+    },
+    "21": {
+      "checked": 6,
+      "failed": [],
+      "ok": true
+    },
+    "22": {
+      "checked": 4,
+      "failed": [],
+      "ok": true
+    }
+  },
+  "total_failed": 0,
+  "total_files_checked": 99
+}

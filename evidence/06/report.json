@@ -1,0 +1,209 @@
+{
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "bm25": {
+      "bm25_top5_ids": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "bm25_top5_texts": [
+        "milvus storage parquet doc000",
+        "milvus storage parquet doc002",
+        "milvus storage parquet doc004",
+        "milvus storage parquet doc006",
+        "milvus storage parquet doc008"
+      ],
+      "dense_top5_ids": [
+        0,
+        11,
+        22,
+        33,
+        44
+      ],
+      "dense_top5_texts": [
+        "milvus storage parquet doc000",
+        "hybrid retrieval graph doc011",
+        "milvus storage parquet doc022",
+        "hybrid retrieval graph doc033",
+        "milvus storage parquet doc044"
+      ],
+      "function": "Function(name='bm25', function_type=FunctionType.BM25, input=['text'], output=['sparse'])",
+      "index": "sparse SPARSE_INVERTED_INDEX BM25",
+      "query_text": "milvus storage",
+      "sparse_dict_query": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=failed to search: fail to search on QueryNode 4: please provide varchar/text for BM25 Function based search, got SparseFloatVector: invalid parameter)>",
+        "status": "rejected"
+      }
+    },
+    "filter_shortfall": {
+      "filtered_hits": 3,
+      "filtered_ids": [
+        0,
+        1,
+        2
+      ],
+      "filtered_limit": 10,
+      "rare_row_count": 3,
+      "unfiltered_hits": 10
+    },
+    "hybrid": {
+      "RRF_k60": [
+        0,
+        2,
+        11,
+        4,
+        22
+      ],
+      "Weighted_0.2_0.8": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "Weighted_0.7_0.3": [
+        0,
+        11,
+        22,
+        33,
+        44
+      ]
+    },
+    "partition_key": {
+      "partitions": [
+        "_default_0",
+        "_default_1",
+        "_default_2",
+        "_default_3"
+      ],
+      "status": "supported"
+    },
+    "partitions": {
+      "after": [
+        "_default",
+        "p_rare",
+        "p_common"
+      ],
+      "before": [
+        "_default"
+      ],
+      "search_p_rare_ids": [
+        0,
+        1,
+        2
+      ]
+    },
+    "range_search": {
+      "api_note": "pymilvus 3.0.5 无 MilvusClient.range_search，使用 search_params radius/range_filter",
+      "cases": {
+        "annulus_1.33_1.34": {
+          "distances": [
+            1.3306
+          ],
+          "hits": 9,
+          "ids": [
+            4,
+            15,
+            26,
+            37,
+            48,
+            59,
+            70,
+            81,
+            92
+          ],
+          "search_params": {
+            "radius": 1.34,
+            "range_filter": 1.33
+          }
+        },
+        "radius_0.4": {
+          "distances": [
+            0.0,
+            0.0661,
+            0.2645
+          ],
+          "hits": 28,
+          "ids": [
+            0,
+            11,
+            22,
+            33,
+            44,
+            55,
+            66,
+            77,
+            88,
+            99
+          ],
+          "search_params": {
+            "radius": 0.4
+          }
+        },
+        "radius_1.32": {
+          "distances": [
+            0.0,
+            0.0661,
+            0.2645,
+            0.595,
+            0.8843
+          ],
+          "hits": 46,
+          "ids": [
+            0,
+            11,
+            22,
+            33,
+            44,
+            55,
+            66,
+            77,
+            88,
+            99
+          ],
+          "search_params": {
+            "radius": 1.32
+          }
+        },
+        "radius_1.34": {
+          "distances": [
+            0.0,
+            0.0661,
+            0.2645,
+            0.595,
+            0.8843,
+            1.3306
+          ],
+          "hits": 55,
+          "ids": [
+            0,
+            11,
+            22,
+            33,
+            44,
+            55,
+            66,
+            77,
+            88,
+            99
+          ],
+          "search_params": {
+            "radius": 1.34
+          }
+        },
+        "top_level_radius_0.4_control": {
+          "hits": 100,
+          "note": "顶层 radius 参数被忽略（返回全部 100 条），与 search_params radius=0.4 的 28 条命中形成对照"
+        }
+      }
+    },
+    "text_match": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: TEXT_MATCH(text, \"milvus\"): field \"text\" does not enable match: invalid parameter: invalid parameter)>",
+      "status": "error"
+    }
+  }
+}

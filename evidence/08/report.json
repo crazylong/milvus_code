@@ -1,0 +1,195 @@
+{
+  "batch": 200,
+  "collection": "demo_08_write_consistency",
+  "dim": 128,
+  "levels": [
+    "Strong",
+    "Bounded",
+    "Session",
+    "Eventually"
+  ],
+  "observations": [
+    "A 写入后未 flush：get_collection_stats.row_count=0，但四种 consistency_level 均能查到 200 行（Growing segment 可见）。",
+    "A flush 耗时 1514.15ms；stats.row_count 从 0 变为 200，说明 stats 统计的是已落盘 sealed 段，而不是实时可见行数。",
+    "B 写入后紧接 A 已落盘 segment，四种 consistency_level 对 B 的可见行数一致；单机 standalone 无多副本延迟，因此不能把四个级别误读成固定的毫秒级延迟差。"
+  ],
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "seed": 20261223,
+  "status": "done",
+  "steps": {
+    "connect": {
+      "database": "demo_blog",
+      "server_version": "3.0.7"
+    },
+    "create": {
+      "consistency_level": 2,
+      "consistency_level_name": "Bounded",
+      "created_timestamp": 471333106972885009,
+      "num_shards": 1
+    },
+    "flush_a": {
+      "after_flush": {
+        "load_state": "{'state': <LoadState: Loaded>}",
+        "stats": {
+          "row_count": 200
+        }
+      },
+      "elapsed_ms": 1514.15,
+      "visibility": {
+        "Bounded": {
+          "query_ms": 2.7,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 3.64,
+          "search_top1": 0
+        },
+        "Eventually": {
+          "query_ms": 2.69,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 3.88,
+          "search_top1": 0
+        },
+        "Session": {
+          "query_ms": 3.11,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.11,
+          "search_top1": 0
+        },
+        "Strong": {
+          "query_ms": 3.96,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.67,
+          "search_top1": 0
+        }
+      }
+    },
+    "flush_b": {
+      "after_flush": {
+        "load_state": "{'state': <LoadState: Loaded>}",
+        "stats": {
+          "row_count": 400
+        }
+      },
+      "elapsed_ms": 11521.83,
+      "visibility": {
+        "Bounded": {
+          "query_ms": 3.08,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.33,
+          "search_top1": 200
+        },
+        "Eventually": {
+          "query_ms": 3.09,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.59,
+          "search_top1": 200
+        },
+        "Session": {
+          "query_ms": 3.29,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.44,
+          "search_top1": 200
+        },
+        "Strong": {
+          "query_ms": 3.63,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.96,
+          "search_top1": 200
+        }
+      }
+    },
+    "insert_a": {
+      "before_flush": {
+        "load_state": "{'state': <LoadState: Loaded>}",
+        "stats": {
+          "row_count": 0
+        }
+      },
+      "elapsed_ms": 11.98,
+      "insert_count": 200,
+      "visibility": {
+        "Bounded": {
+          "query_ms": 3.69,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.48,
+          "search_top1": 0
+        },
+        "Eventually": {
+          "query_ms": 2.8,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.02,
+          "search_top1": 0
+        },
+        "Session": {
+          "query_ms": 3.16,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.03,
+          "search_top1": 0
+        },
+        "Strong": {
+          "query_ms": 4.84,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 5.41,
+          "search_top1": 0
+        }
+      }
+    },
+    "insert_b": {
+      "before_flush": {
+        "load_state": "{'state': <LoadState: Loaded>}",
+        "stats": {
+          "row_count": 200
+        }
+      },
+      "elapsed_ms": 9.26,
+      "insert_count": 200,
+      "visibility": {
+        "Bounded": {
+          "query_ms": 2.85,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.51,
+          "search_top1": 200
+        },
+        "Eventually": {
+          "query_ms": 3.11,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 3.89,
+          "search_top1": 200
+        },
+        "Session": {
+          "query_ms": 2.56,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.16,
+          "search_top1": 200
+        },
+        "Strong": {
+          "query_ms": 3.68,
+          "query_rows": 200,
+          "search_hits": 10,
+          "search_ms": 4.78,
+          "search_top1": 200
+        }
+      }
+    },
+    "release_load": {
+      "loaded_state": "{'state': <LoadState: Loaded>}",
+      "query_b_rows": 200,
+      "released_state": "{'state': <LoadState: NotLoad>}"
+    }
+  }
+}

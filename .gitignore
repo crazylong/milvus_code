@@ -1,0 +1,45 @@
+# 字节码与缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+.venv*/
+
+# 环境变量与凭据（绝不入库）
+.env
+.env.*
+!.env.sample
+*.pem
+*.key
+
+# IDE 与系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 运行时数据与日志
+data/*.db
+data/*.sqlite
+logs/
+*.log
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 证据原始输出中的大文件（evidence/NN/ 下的文本与 JSON 保留入库）
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.parquet
+
+# 评测运行产物（按需同步到 evidence/NN/ 归档）
+eval/runs/

@@ -1,0 +1,172 @@
+{
+  "status": "done",
+  "steps": {
+    "containers": [
+      "milvus-standalone\tmilvusdb/milvus:v3.0.7\tUp 2 days (healthy)",
+      "milvus-minio\tmilvusdb/minio:RELEASE.2024-12-18T13-15-44Z\tUp 2 days (healthy)",
+      "milvus-etcd\tquay.io/coreos/etcd:v3.5.25\tUp 2 days (healthy)"
+    ],
+    "default_ports": [
+      "105:  port: 9000 # Port of MinIO or S3 service.",
+      "329:  port: 6650 # Port of Pulsar service.",
+      "412:  port: 22125 # TCP port of rootCoord",
+      "546:  port: 19530 # TCP port of proxy",
+      "625:  port: 19531 # TCP port of queryCoord",
+      "796:  port: 21123 # TCP port of queryNode",
+      "1014:  port: 13333 # TCP port of dataCoord",
+      "1094:  port: 21124 # TCP port of dataNode",
+      "1625:  port: 22222 # TCP port of streamingNode"
+    ],
+    "log_modules": {
+      "datanode": {
+        "count": 50,
+        "samples": [
+          "[2026/12/24 03:35:02.302 +00:00] [INFO] [datanode/services.go:824] [\"query slots done\"] [module=datanode] [totalSlots=12] [availableSlots=12] [indexStatsUsed=0] [indexStatsQueued=0] [compactionUsed=0] [importUsed=0] [importV3Used=0] [importV3QueuedSlots=0] [totalResource=\"cpu=2 memory=8071663616\"] [usedResource=\"cpu=0 memory=0\"] [availableResource=\"cpu=2 memory=8071663616\"] [traceID=b79e763a43e764b9342a327faf754fc9] ",
+          "[2026/12/24 03:35:02.303 +00:00] [INFO] [datanode/services.go:903] [\"CreateTask received\"] [module=datanode] [properties=\"{\\\"cluster_id\\\":\\\"by-dev\\\",\\\"task_slot\\\":\\\"1\\\",\\\"task_cpu\\\":\\\"1\\\",\\\"collection_id\\\":\\\"471307337642812512\\\",\\\"database_name\\\":\\\"demo_blog\\\",\\\"task_id\\\":\\\"471307337642822555\\\",\\\"task_type\\\":\\\"Compaction\\\",\\\"collection_name\\\":\\\"demo_04_multi_types\\\",\\\"database_id\\\":\\\"471307337634330125\\\",\\\"task_memor"
+        ]
+      },
+      "mixcoord": {
+        "count": 277,
+        "samples": [
+          "[2026/12/24 03:34:59.930 +00:00] [INFO] [rootcoord/root_coord.go:1011] [\"received request to create collection\"] [role=rootcoord] [dbName=demo_blog] [collectionName=demo_04_multi_types] [module=mixcoord] [traceID=da66523f553c8edd028f766a790f1b6a] [spanID=d43cb963fd911b87]",
+          "[2026/12/24 03:34:59.930 +00:00] [INFO] [rootcoord/create_collection_task.go:793] [\"assign partitions when create collection\"] [module=mixcoord] [collectionName=demo_04_multi_types] [partitionIds=\"[471307337642812513]\"] [partitionNames=\"[_default]\"] [traceID=da66523f553c8edd028f766a790f1b6a] [spanID=d43cb963fd911b87]"
+        ]
+      },
+      "proxy": {
+        "count": 485,
+        "samples": [
+          "[2026/12/24 02:51:14.917 +00:00] [INFO] [proxy/impl.go:6139] [\"connect received\"] [sdk_type=Python] [sdk_version=3.0.2] [local_time=\"2026-12-24 10:51:14.914190\"] [user=] [host=REDACTED] [db=default] [module=proxy] [traceID=24840a0d9e217b463f192e349b297230] [spanID=316289bb9999d0c9]",
+          "[2026/12/24 02:51:14.919 +00:00] [INFO] [connection/manager.go:104] [\"client register\"] [module=proxy] [sdk_type=Python] [sdk_version=3.0.2] [local_time=\"2026-12-24 10:51:14.914190\"] [user=] [host=REDACTED] [identifier=471356060445704193] [last_active_time=2026/12/24 02:51:14.919 +00:00] [traceID=24840a0d9e217b463f192e349b297230] [spanID=316289bb9999d0c9]"
+        ]
+      },
+      "querynode": {
+        "count": 367,
+        "samples": [
+          "[2026/12/24 03:35:01.058 +00:00] [INFO] [querynodev2/services.go:191] [\"received watch channel request\"] [collectionID=471307337642812512] [channel=by-dev-rootcoord-dml_11_471307337642812512v0] [currentNodeID=4] [module=querynode] [version=1798083301057769833] [traceID=12fef6cedacdf8c62e6e47a498481104] [spanID=12d447c57482502f]",
+          "[2026/12/24 03:35:01.058 +00:00] [INFO] [delegator/delegator.go:1580] [\"Init delete cache with list delete buffer\"] [collectionID=471307337642812512] [replicaID=471307337641492549] [channel=by-dev-rootcoord-dml_11_471307337642812512v0] [version=1798083301057769833] [startTs=471356748534644754] [module=querynode] [sizePerBlock=1048576] [startTime=2026/12/24 03:34:59.769 +00:00] [traceID=12fef6cedacdf8c62e6e47a49848110"
+        ]
+      },
+      "rocksmq": {
+        "count": 28,
+        "samples": [
+          "[2026/12/24 02:23:32.376 +00:00] [INFO] [server/rocksmq_impl.go:349] [\"Rocksmq stats\"] [module=rocksmq] [cache=52680880] [\"rockskv memtable \"=2048] [\"rockskv table readers\"=192] [\"rockskv pinned\"=96] [\"store memtable \"=2048] [\"store table readers\"=51072] [\"store pinned\"=96] [\"store l0 file num\"=0] [\"store l1 file num\"=0] [\"store l2 file num\"=7] [\"store l3 file num\"=0] [\"store l4 file num\"=0]",
+          "[2026/12/24 02:33:32.377 +00:00] [INFO] [server/rocksmq_impl.go:349] [\"Rocksmq stats\"] [module=rocksmq] [cache=52680880] [\"rockskv memtable \"=2048] [\"rockskv table readers\"=192] [\"rockskv pinned\"=96] [\"store memtable \"=2048] [\"store table readers\"=51072] [\"store pinned\"=96] [\"store l0 file num\"=0] [\"store l1 file num\"=0] [\"store l2 file num\"=7] [\"store l3 file num\"=0] [\"store l4 file num\"=0]"
+        ]
+      },
+      "rootcoord": {
+        "count": 17,
+        "samples": [
+          "[2026/12/24 03:35:11.634 +00:00] [INFO] [tombstone/scheduler.go:77] [\"tombstone added\"] [module=rootcoord] [component=tombstone_sweeper] [tombstone=c:471307337642812512]",
+          "[2026/12/24 03:35:12.632 +00:00] [INFO] [tombstone/scheduler.go:77] [\"tombstone added\"] [module=rootcoord] [component=tombstone_sweeper] [tombstone=c:471307337642882583]"
+        ]
+      },
+      "streamingcoord": {
+        "count": 1676,
+        "samples": [
+          "[2026/12/24 02:17:06.950 +00:00] [INFO] [balancer/balancer_impl.go:584] [\"start to balance\"] [module=streamingcoord] [component=balancer] [policy=vchannelFair]",
+          "[2026/12/24 02:17:06.950 +00:00] [INFO] [balancer/balancer_impl.go:588] [\"collect all status...\"] [module=streamingcoord] [component=balancer] [policy=vchannelFair] [resourceGroupHint=]"
+        ]
+      },
+      "streamingnode": {
+        "count": 330,
+        "samples": [
+          "[2026/12/24 03:34:59.935 +00:00] [INFO] [shards/shard_manager_collection.go:108] [\"collection created in segment assignment service\"] [module=streamingnode] [component=shard-manager] [pchannel=by-dev-rootcoord-dml_11:rw@5] [message=\"{type=CreateCollection,vchannel=by-dev-rootcoord-dml_11_471307337642812512v0,timetick=471356748534644754,messageID=470047628627544441,lastConfirmed=470047628627544439,broadcastID=47130733",
+          "[2026/12/24 03:34:59.935 +00:00] [INFO] [metricsutil/wal_write.go:109] [\"append message into wal\"] [module=streamingnode] [component=wal] [channel=by-dev-rootcoord-dml_0:rw@5] [message=\"{type=CreateCollection,vchannel=by-dev-rootcoord-dml_0_vcchan,timetick=471356748534644753,broadcastID=471307337634329482,broadcastVChannels=by-dev-rootcoord-dml_11_471307337642812512v0,by-dev-rootcoord-dml_0_vcchan,ackSyncUp=false,siz"
+        ]
+      }
+    },
+    "metrics": {
+      "prefix_counts": {
+        "ann": 48,
+        "bf": 24,
+        "bitset": 24,
+        "build": 937,
+        "cache": 24,
+        "cgo": 121,
+        "cgocall": 493,
+        "datacoord": 233,
+        "datanode": 585,
+        "diskann": 62,
+        "exec": 24,
+        "filter": 120,
+        "go": 35,
+        "graph": 48,
+        "hnsw": 48,
+        "indexnode": 94,
+        "internal": 1407,
+        "io": 24,
+        "ivf": 24,
+        "jemalloc": 8,
+        "load": 936,
+        "logging": 9,
+        "meta": 134,
+        "msg": 1,
+        "num": 4,
+        "process": 9,
+        "proxy": 2461,
+        "quant": 24,
+        "querycoord": 144,
+        "querynode": 1226,
+        "queue": 24,
+        "range": 936,
+        "raw": 24,
+        "re": 24,
+        "rootcoord": 424,
+        "runtime": 1,
+        "search": 1152,
+        "sparse": 49,
+        "storage": 150,
+        "streaming": 267,
+        "streamingcoord": 388,
+        "streamingnode": 3,
+        "thread": 70,
+        "wal": 4967
+      },
+      "samples": [
+        "go_memstats_alloc_bytes 4.2767384e+07",
+        "go_memstats_alloc_bytes_total 2.98827101632e+11",
+        "milvus_datacoord_channel_checkpoint_unix_seconds{channel_name=\"by-dev-rootcoord-dml_0_470047626424122532v0\",node_id=\"4\"} 1.798086969e+09",
+        "milvus_datacoord_channel_checkpoint_unix_seconds{channel_name=\"by-dev-rootcoord-dml_10_470050067219557944v0\",node_id=\"4\"} 1.798086969e+09",
+        "milvus_datacoord_channel_checkpoint_unix_seconds{channel_name=\"by-dev-rootcoord-dml_1_470047626424123283v0\",node_id=\"4\"} 1.798086969e+09",
+        "milvus_datacoord_collection_num 12",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"10000\"} 42",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"100000\"} 49",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"1e+06\"} 56",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"1e+08\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"5e+08\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"1.024e+09\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"2.048e+09\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"4.096e+09\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"1e+10\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"5e+10\"} 90",
+        "milvus_datacoord_compacted_segment_size_bucket{le=\"+Inf\"} 90",
+        "milvus_datacoord_compacted_segment_size_sum 1.038498057e+09",
+        "milvus_datacoord_compacted_segment_size_count 90",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"MixCompaction\",node_id=\"-1\",status=\"pending\"} 0",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"MixCompaction\",node_id=\"0\",status=\"executing\"} 1",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"MixCompaction\",node_id=\"4\",status=\"done\"} 1",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"MixCompaction\",node_id=\"4\",status=\"executing\"} -1",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"SortCompaction\",node_id=\"-1\",status=\"pending\"} 0",
+        "milvus_datacoord_compaction_task_num{compaction_type=\"SortCompaction\",node_id=\"0\",status=\"executing\"} 89"
+      ],
+      "total_lines": 18648
+    },
+    "ports": {
+      "grpc_19530": {
+        "sdk_list_collections": [],
+        "server_version": "3.0.7"
+      },
+      "http_9091": {
+        "healthz_body": "OK",
+        "healthz_status": 200,
+        "metrics_status": 200
+      }
+    },
+    "process": [
+      "PID COMMAND         COMMAND",
+      "      1 tini            /tini -- milvus run standalone",
+      "      8 milvus          milvus run standalone",
+      "  45968 ps              ps -eo pid,comm,args"
+    ]
+  }
+}

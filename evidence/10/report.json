@@ -1,0 +1,261 @@
+{
+  "instance": "http://127.0.0.1:29530",
+  "minio_container": "probe-cfg-minio",
+  "status": "done",
+  "steps": {
+    "after_compact": {
+      "final_state": "Completed",
+      "job_id": 471357712852240152,
+      "minio": {
+        "delta_or_deleted": 1,
+        "insert_log": 9,
+        "sample": [
+          "[2026-12-24 04:38:02 UTC] 1.1KiB STANDARD delta_log/471357712852180030/-1/471357712850948522/471357712850948523",
+          "[2026-12-24 04:37:50 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/0/471357712850948518",
+          "[2026-12-24 04:37:50 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/1/471357712850948519",
+          "[2026-12-24 04:37:50 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/101/471357712850948520",
+          "[2026-12-24 04:37:51 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/0/471357712852190071",
+          "[2026-12-24 04:37:51 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/1/471357712852190072"
+        ],
+        "stats_log": 4,
+        "total_matching_lines": 14
+      },
+      "query_count": 400,
+      "rss_bytes": 645664768,
+      "search_deleted_hits": 0,
+      "search_ids": [
+        454,
+        247,
+        422,
+        314,
+        589
+      ],
+      "state_poll": [
+        "Executing",
+        "Completed"
+      ],
+      "stats": {
+        "row_count": 600
+      },
+      "submit_ms": 4.58
+    },
+    "after_flush": {
+      "minio": {
+        "delta_or_deleted": 1,
+        "insert_log": 6,
+        "sample": [
+          "[2026-12-24 04:38:02 UTC] 1.1KiB STANDARD delta_log/471357712852180030/-1/471357712850948522/471357712850948523",
+          "[2026-12-24 04:37:50 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/0/471357712850948518",
+          "[2026-12-24 04:37:50 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/1/471357712850948519",
+          "[2026-12-24 04:37:50 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/101/471357712850948520",
+          "[2026-12-24 04:37:51 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/0/471357712852190071",
+          "[2026-12-24 04:37:51 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/1/471357712852190072"
+        ],
+        "stats_log": 3,
+        "total_matching_lines": 10
+      },
+      "query_count": 400,
+      "query_min_id": 200,
+      "rss_bytes": 625680384,
+      "search_deleted_hits": 0,
+      "search_ids": [
+        454,
+        247,
+        422,
+        314,
+        589
+      ],
+      "stats": {
+        "row_count": 600
+      }
+    },
+    "control_visibility": {
+      "after_delete_immediate": {
+        "query_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "search_top3": [
+          [
+            0,
+            1.0
+          ],
+          [
+            3,
+            0.769
+          ],
+          [
+            5,
+            0.7642
+          ]
+        ]
+      },
+      "after_flush": {
+        "query_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "search_top3": [
+          [
+            3,
+            0.769
+          ],
+          [
+            5,
+            0.7642
+          ],
+          [
+            9,
+            0.76
+          ]
+        ]
+      },
+      "before_delete": {
+        "query_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "search_top3": [
+          [
+            0,
+            1.0
+          ],
+          [
+            3,
+            0.769
+          ],
+          [
+            5,
+            0.7642
+          ]
+        ]
+      }
+    },
+    "create": {
+      "collection_id": 471357712852180030,
+      "elapsed_ms": 1377.96
+    },
+    "delete_immediate": {
+      "delete_result": {
+        "cost": 0,
+        "delete_count": 200
+      },
+      "minio": {
+        "delta_or_deleted": 0,
+        "insert_log": 6,
+        "sample": [
+          "[2026-12-24 04:37:50 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/0/471357712850948518",
+          "[2026-12-24 04:37:50 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/1/471357712850948519",
+          "[2026-12-24 04:37:50 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/101/471357712850948520",
+          "[2026-12-24 04:37:51 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/0/471357712852190071",
+          "[2026-12-24 04:37:51 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/1/471357712852190072",
+          "[2026-12-24 04:37:51 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/101/471357712852190073"
+        ],
+        "stats_log": 3,
+        "total_matching_lines": 9
+      },
+      "query_count": 600,
+      "query_min_id": 0,
+      "rss_bytes": 608378880,
+      "search_deleted_hits": 0,
+      "search_ids": [
+        454,
+        247,
+        422,
+        314,
+        589
+      ],
+      "stats": {
+        "row_count": 600
+      }
+    },
+    "insert": {
+      "elapsed_ms": 26.42,
+      "load_state": "{'state': <LoadState: Loaded>}",
+      "minio": {
+        "delta_or_deleted": 0,
+        "insert_log": 6,
+        "sample": [
+          "[2026-12-24 04:37:50 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/0/471357712850948518",
+          "[2026-12-24 04:37:50 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/1/471357712850948519",
+          "[2026-12-24 04:37:50 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712850948517/101/471357712850948520",
+          "[2026-12-24 04:37:51 UTC] 4.1KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/0/471357712852190071",
+          "[2026-12-24 04:37:51 UTC] 2.7KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/1/471357712852190072",
+          "[2026-12-24 04:37:51 UTC] 301KiB STANDARD insert_log/471357712852180030/471357712852180031/471357712852180067/101/471357712852190073"
+        ],
+        "stats_log": 3,
+        "total_matching_lines": 9
+      },
+      "rows": 600,
+      "rss_bytes": 602804224,
+      "stats": {
+        "row_count": 600
+      }
+    },
+    "release": {
+      "load_state": "{'state': <LoadState: NotLoad>}",
+      "query": {
+        "error": "MilvusException: <MilvusException: (code=101, message=failed to query: collection not loaded[collection=471357712852180030])>",
+        "status": "error"
+      },
+      "rss_after_bytes": 665468928,
+      "rss_before_bytes": 655204352
+    },
+    "reload": {
+      "load_state": "{'state': <LoadState: Loaded>}",
+      "rss_bytes": 672727040,
+      "search_ids": [
+        454,
+        247,
+        422,
+        314,
+        589
+      ]
+    },
+    "time_travel_probe": {
+      "query_time_travel_dict": {
+        "ids": [
+          200,
+          201,
+          202,
+          203,
+          204
+        ],
+        "status": "ok_but_kwarg_ignored"
+      },
+      "search_time_travel_dict": {
+        "ids": [
+          454,
+          247,
+          422,
+          314,
+          589
+        ],
+        "status": "ok_but_kwarg_ignored"
+      }
+    }
+  }
+}

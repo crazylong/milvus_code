@@ -1,0 +1,12 @@
+# T1.8 配额强制拒绝路径（quotaAndLimits.forceDenyAllDDL=true）
+
+生效配置读取：
+GET http://127.0.0.1:29091/management/config/get?keys=quotaAndLimits.forceDenyAllDDL
+{"configs":[{"key":"quotaAndLimits.forceDenyAllDDL","value":"true","source":"FileSource"}]}
+
+复现：root 调用 create_collection("demo_should_be_denied", dimension=8)
+结果：DENIED MilvusException (code=9, message=quota exceeded[reason=rate type: DDLCollection])
+
+补充：collectionRate=2 与 1 已通过 /management/config/get 确认生效（FileSource）；
+串行 30 次 build/drop 与 16 线程并发 32 次 create/drop 平均速率低于阈值，未触发速率限流。
+21 篇需以 forceDenyAllDDL 或更高并发/更低速率演示限流报错。

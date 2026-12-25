@@ -1,0 +1,9 @@
+105:  port: 9000 # Port of MinIO or S3 service.
+329:  port: 6650 # Port of Pulsar service.
+412:  port: 22125 # TCP port of rootCoord
+546:  port: 19530 # TCP port of proxy
+625:  port: 19531 # TCP port of queryCoord
+796:  port: 21123 # TCP port of queryNode
+1014:  port: 13333 # TCP port of dataCoord
+1094:  port: 21124 # TCP port of dataNode
+1625:  port: 22222 # TCP port of streamingNode

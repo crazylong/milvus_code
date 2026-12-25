@@ -1,0 +1,42 @@
+{
+  "database": "demo_blog",
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "status": "done",
+  "steps": {
+    "basic_crud": {
+      "inserted": 100,
+      "status": "ok",
+      "top3": [
+        {
+          "distance": 1.0,
+          "id": 0,
+          "label": "doc-000"
+        },
+        {
+          "distance": 0.796564,
+          "id": 81,
+          "label": "doc-081"
+        },
+        {
+          "distance": 0.795927,
+          "id": 98,
+          "label": "doc-098"
+        }
+      ]
+    },
+    "connect": {
+      "databases": [
+        "default",
+        "demo_blog"
+      ],
+      "server_version": "3.0.7"
+    },
+    "text_field": {
+      "error_type": "MilvusException",
+      "message": "<MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>",
+      "status": "error"
+    }
+  },
+  "uri": "http://127.0.0.1:19530"
+}

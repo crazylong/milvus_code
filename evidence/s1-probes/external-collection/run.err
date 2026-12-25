@@ -1,0 +1,20 @@
+2026-12-23 09:19:29,587 [ERROR][_log_rpc_error]: RPC error: [insert_rows], <MilvusException: (code=1100, message=insert operation is not supported for external collection demo_ext_probe: invalid parameter)>, <elapsed:3.1ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 456, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 121, in handler
+    return func(self, collection_name, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 999, in insert_rows
+    check_status(resp.status)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/utils.py", line 76, in check_status
+    raise MilvusException.from_status(status)
+pymilvus.exceptions.MilvusException: <MilvusException: (code=1100, message=insert operation is not supported for external collection demo_ext_probe: invalid parameter)>
+ (decorators.py:472)

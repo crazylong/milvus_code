@@ -1,0 +1,19 @@
+2026-12-23 09:59:54,470 [WARNING][search]: search_aggregation is set; search limit=5 is ignored and bucket count comes from SearchAggregation.size (grpc_handler.py:1457)
+2026-12-23 10:00:16,940 [ERROR][_log_rpc_error]: RPC error: [create_index], <MilvusException: (code=1100, message=invalid parameter[expected=valid index][actual=invalid index type: FAISS_PASSTHROUGH])>, <elapsed:3.2ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 456, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 1739, in create_index
+    check_status(status)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/utils.py", line 76, in check_status
+    raise MilvusException.from_status(status)
+pymilvus.exceptions.MilvusException: <MilvusException: (code=1100, message=invalid parameter[expected=valid index][actual=invalid index type: FAISS_PASSTHROUGH])>
+ (decorators.py:472)

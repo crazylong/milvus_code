@@ -1,0 +1,476 @@
+{
+  "cleanup": {
+    "collections_left": []
+  },
+  "docs": 20,
+  "models": {
+    "bge_small_zh": {
+      "dim": 512,
+      "encode_docs_ms_median": 85.58,
+      "encode_docs_ms_runs": [
+        77.12,
+        85.58,
+        90.15
+      ],
+      "encode_query_ms_median": 15.68,
+      "load_ms": 68634.66,
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "retrieval": {
+        "collection": "demo_26_bge_small_zh",
+        "dim": 512,
+        "hit_at_1": "5/5",
+        "hit_at_3": "5/5",
+        "queries": [
+          {
+            "expected": [
+              4
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "retrieval",
+                "distance": 0.8472,
+                "id": 4
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.5674,
+                "id": 5
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.5425,
+                "id": 7
+              }
+            ],
+            "query": "HNSW 索引的 ef 参数如何平衡召回和延迟"
+          },
+          {
+            "expected": [
+              5
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "retrieval",
+                "distance": 0.7231,
+                "id": 5
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.5541,
+                "id": 6
+              },
+              {
+                "category": "schema",
+                "distance": 0.5236,
+                "id": 8
+              }
+            ],
+            "query": "文本字段和稀疏倒排索引做全文检索"
+          },
+          {
+            "expected": [
+              12
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "governance",
+                "distance": 0.6545,
+                "id": 12
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.4619,
+                "id": 19
+              },
+              {
+                "category": "storage",
+                "distance": 0.4256,
+                "id": 0
+              }
+            ],
+            "query": "开启鉴权后普通用户建表被拒绝"
+          },
+          {
+            "expected": [
+              16
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "upgrade",
+                "distance": 0.6058,
+                "id": 16
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.4938,
+                "id": 17
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.4727,
+                "id": 19
+              }
+            ],
+            "query": "升级前为什么要在临时实例演练"
+          },
+          {
+            "expected": [
+              2
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "storage",
+                "distance": 0.675,
+                "id": 2
+              },
+              {
+                "category": "governance",
+                "distance": 0.4867,
+                "id": 15
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.4323,
+                "id": 19
+              }
+            ],
+            "query": "快照和备份到底有什么区别"
+          }
+        ]
+      }
+    },
+    "dashscope_v3": {
+      "dim": 1024,
+      "encode_docs_ms_total": 1163.95,
+      "encode_query_ms_median": 314.25,
+      "model_id": "text-embedding-v3",
+      "query_prefix": "",
+      "retrieval": {
+        "collection": "demo_26_dashscope_v3",
+        "dim": 1024,
+        "hit_at_1": "5/5",
+        "hit_at_3": "5/5",
+        "queries": [
+          {
+            "expected": [
+              4
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "retrieval",
+                "distance": 0.9108,
+                "id": 4
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.5326,
+                "id": 6
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.5197,
+                "id": 17
+              }
+            ],
+            "query": "HNSW 索引的 ef 参数如何平衡召回和延迟"
+          },
+          {
+            "expected": [
+              5
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "retrieval",
+                "distance": 0.8034,
+                "id": 5
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.6521,
+                "id": 6
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.5338,
+                "id": 4
+              }
+            ],
+            "query": "文本字段和稀疏倒排索引做全文检索"
+          },
+          {
+            "expected": [
+              12
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "governance",
+                "distance": 0.8195,
+                "id": 12
+              },
+              {
+                "category": "governance",
+                "distance": 0.5664,
+                "id": 13
+              },
+              {
+                "category": "schema",
+                "distance": 0.5501,
+                "id": 11
+              }
+            ],
+            "query": "开启鉴权后普通用户建表被拒绝"
+          },
+          {
+            "expected": [
+              16
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "upgrade",
+                "distance": 0.7723,
+                "id": 16
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.6353,
+                "id": 19
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.6177,
+                "id": 17
+              }
+            ],
+            "query": "升级前为什么要在临时实例演练"
+          },
+          {
+            "expected": [
+              2
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "storage",
+                "distance": 0.7267,
+                "id": 2
+              },
+              {
+                "category": "governance",
+                "distance": 0.5823,
+                "id": 15
+              },
+              {
+                "category": "storage",
+                "distance": 0.5202,
+                "id": 3
+              }
+            ],
+            "query": "快照和备份到底有什么区别"
+          }
+        ]
+      },
+      "usage_docs": {
+        "batch_0": {
+          "prompt_tokens": 241,
+          "total_tokens": 241
+        },
+        "batch_1": {
+          "prompt_tokens": 229,
+          "total_tokens": 229
+        }
+      },
+      "usage_query": [
+        {
+          "prompt_tokens": 16,
+          "total_tokens": 16
+        },
+        {
+          "prompt_tokens": 14,
+          "total_tokens": 14
+        },
+        {
+          "prompt_tokens": 10,
+          "total_tokens": 10
+        },
+        {
+          "prompt_tokens": 9,
+          "total_tokens": 9
+        },
+        {
+          "prompt_tokens": 8,
+          "total_tokens": 8
+        }
+      ]
+    },
+    "minilm": {
+      "dim": 384,
+      "encode_docs_ms_median": 131.4,
+      "encode_docs_ms_runs": [
+        155.38,
+        92.33,
+        131.4
+      ],
+      "encode_query_ms_median": 15.26,
+      "load_ms": 2664.36,
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "query_prefix": "",
+      "retrieval": {
+        "collection": "demo_26_minilm",
+        "dim": 384,
+        "hit_at_1": "1/5",
+        "hit_at_3": "2/5",
+        "queries": [
+          {
+            "expected": [
+              4
+            ],
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "retrieval",
+                "distance": 0.8317,
+                "id": 4
+              },
+              {
+                "category": "schema",
+                "distance": 0.5489,
+                "id": 8
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.5156,
+                "id": 18
+              }
+            ],
+            "query": "HNSW 索引的 ef 参数如何平衡召回和延迟"
+          },
+          {
+            "expected": [
+              5
+            ],
+            "hit_at_1": false,
+            "hit_at_3": true,
+            "hits": [
+              {
+                "category": "upgrade",
+                "distance": 0.6284,
+                "id": 17
+              },
+              {
+                "category": "retrieval",
+                "distance": 0.6109,
+                "id": 5
+              },
+              {
+                "category": "storage",
+                "distance": 0.51,
+                "id": 1
+              }
+            ],
+            "query": "文本字段和稀疏倒排索引做全文检索"
+          },
+          {
+            "expected": [
+              12
+            ],
+            "hit_at_1": false,
+            "hit_at_3": false,
+            "hits": [
+              {
+                "category": "upgrade",
+                "distance": 0.5449,
+                "id": 18
+              },
+              {
+                "category": "schema",
+                "distance": 0.5062,
+                "id": 11
+              },
+              {
+                "category": "schema",
+                "distance": 0.4868,
+                "id": 8
+              }
+            ],
+            "query": "开启鉴权后普通用户建表被拒绝"
+          },
+          {
+            "expected": [
+              16
+            ],
+            "hit_at_1": false,
+            "hit_at_3": false,
+            "hits": [
+              {
+                "category": "upgrade",
+                "distance": 0.713,
+                "id": 17
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.6376,
+                "id": 18
+              },
+              {
+                "category": "schema",
+                "distance": 0.6028,
+                "id": 11
+              }
+            ],
+            "query": "升级前为什么要在临时实例演练"
+          },
+          {
+            "expected": [
+              2
+            ],
+            "hit_at_1": false,
+            "hit_at_3": false,
+            "hits": [
+              {
+                "category": "storage",
+                "distance": 0.6036,
+                "id": 3
+              },
+              {
+                "category": "upgrade",
+                "distance": 0.5862,
+                "id": 18
+              },
+              {
+                "category": "schema",
+                "distance": 0.5642,
+                "id": 11
+              }
+            ],
+            "query": "快照和备份到底有什么区别"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    "BGE-M3 (2.27GB) not downloaded: disk free ~7.4GB and mirror speed ~1MB/s; used BAAI/bge-small-zh-v1.5 (95MB) instead."
+  ],
+  "queries": 5
+}

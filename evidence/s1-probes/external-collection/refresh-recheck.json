@@ -1,0 +1,57 @@
+{
+  "uri": "http://127.0.0.1:29530",
+  "steps": {
+    "refresh_1": "{'job_id': 471332633330058438, 'state': 'RefreshExternalCollectionJobInfo(job_id=471332633330058438, collection_name=\\'demo_ext_probe\\', state=\\'RefreshCompleted\\', progress=100, reason=\\'\\', external_source=\\'s3://demo-",
+    "query_after_refresh_1_load": {
+      "count": 0,
+      "ids": []
+    },
+    "query_after_refresh_1_reload": {
+      "count": 5,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "refresh_2_no_new_file": "{'job_id': 471332633331558505, 'state': 'RefreshExternalCollectionJobInfo(job_id=471332633331558505, collection_name=\\'demo_ext_probe\\', state=\\'RefreshCompleted\\', progress=100, reason=\\'\\', external_source=\\'s3://demo-",
+    "query_after_refresh_2_reload": {
+      "count": 5,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "refresh_3_new_file": "{'job_id': 471332633332058550, 'state': 'RefreshExternalCollectionJobInfo(job_id=471332633332058550, collection_name=\\'demo_ext_probe\\', state=\\'RefreshCompleted\\', progress=100, reason=\\'\\', external_source=\\'s3://demo-",
+    "query_after_refresh_3_reload": {
+      "count": 7,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "query_after_wait5": {
+      "count": 7,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "describe": "{'collection_name': 'demo_ext_probe', 'auto_id': True, 'num_shards': 1, 'description': '', 'fields': [{'field_id': 100, 'name': '__virtual_pk__', 'description': 'auto-generated primary key for external collection', 'type': <DataType.INT64: 5>, 'params': {}, 'auto_id': True, 'is_primary': True}, {'field_id': 101, 'name': 'id', 'description': '', 'type': <DataType.INT64: 5>, 'params': {}, 'nullable': True, 'external_field': 'id'}, {'field_id': 102, 'name': 'vec', 'description': '', 'type': <DataType.FLOAT_VECTOR: 101>, 'params': {'dim': 8}, 'nullable': True, 'external_field': 'vec'}, {'field_id'"
+}

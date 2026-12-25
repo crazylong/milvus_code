@@ -1,0 +1,98 @@
+{
+  "uri": "http://127.0.0.1:19530",
+  "database": "demo_blog",
+  "collection": "demo_features_probe",
+  "steps": {
+    "add_field_extra": {
+      "status": "ok",
+      "result": null
+    },
+    "old_row_after_add": {
+      "status": "ok",
+      "result": [
+        {
+          "id": 0,
+          "extra": null
+        }
+      ]
+    },
+    "insert_with_extra": {
+      "status": "ok",
+      "result": {
+        "insert_count": 1,
+        "ids": "[100]",
+        "cost": 0
+      }
+    },
+    "query_new_extra": {
+      "status": "ok",
+      "result": [
+        {
+          "id": 100,
+          "extra": "filled"
+        }
+      ]
+    },
+    "drop_field_extra": {
+      "status": "ok",
+      "result": null
+    },
+    "query_after_drop": {
+      "status": "error",
+      "error_type": "MilvusException",
+      "message": "<MilvusException: (code=1100, message=field extra not exist: invalid parameter)>"
+    },
+    "search_order_by": {
+      "status": "ok",
+      "result": "[[{\"id\": 0, \"distance\": 0.0, \"entity\": {\"category\": \"A\", \"score\": 20.0, \"id\": 0}}, {\"id\": 1, \"distance\": 0.0, \"entity\": {\"category\": \"B\", \"score\": 19.0, \"id\": 1}}, {\"id\": 2, \"distance\": 0.0, \"entity\": {\"category\": \"C\", \"score\": 18.0, \"id\": 2}}, {\"id\": 3, \"distance\": 0.0, \"entity\": {\"category\": \"A\", \"score\": 17.0, \"id\": 3}}, {\"id\": 4, \"distance\": 0.0, \"entity\": {\"category\": \"B\", \"score\": 16.0, \"id\": 4}}]]"
+    },
+    "query_order_by": {
+      "status": "ok",
+      "result": [
+        {
+          "id": 19,
+          "score": 1.0
+        },
+        {
+          "id": 100,
+          "score": 1.0
+        },
+        {
+          "id": 18,
+          "score": 2.0
+        },
+        {
+          "id": 17,
+          "score": 3.0
+        },
+        {
+          "id": 16,
+          "score": 4.0
+        }
+      ]
+    },
+    "search_with_aggregation": {
+      "status": "ok",
+      "result": "[[]]"
+    },
+    "query_group_by": {
+      "status": "error",
+      "error_type": "MilvusException",
+      "message": "<MilvusException: (code=1100, message=output field 'category' is not allowed: when using aggregation functions (e.g., count(*)), output_fields can only contain aggregation expressions, not regular columns: invalid parameter: invalid parameter)>"
+    },
+    "query_count_star": {
+      "status": "ok",
+      "result": [
+        {
+          "count(*)": 21
+        }
+      ]
+    },
+    "cleanup": {
+      "status": "ok",
+      "result": null
+    }
+  },
+  "server_version": "3.0.7",
+  "status": "done"
+}

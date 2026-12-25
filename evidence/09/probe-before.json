@@ -1,0 +1,20 @@
+{
+  "mode": "probe",
+  "status": "done",
+  "steps": {
+    "healthz": "OK",
+    "normal_collection": {
+      "status": "ok",
+      "top1_id": 1
+    },
+    "rss": {
+      "metric": "process_resident_memory_bytes",
+      "value": 463282176
+    },
+    "text_collection": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>",
+      "status": "error"
+    },
+    "user_yaml": ""
+  }
+}

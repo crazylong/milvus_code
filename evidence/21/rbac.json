@@ -1,0 +1,187 @@
+{
+  "stage": "rbac",
+  "steps": {
+    "config": "{\"configs\":[{\"key\":\"common.security.authorizationEnabled\",\"value\":\"true\",\"source\":\"FileSource\"},{\"key\":\"common.security.adminAuthEnabled\",\"value\":\"false\",\"source\":\"FileSource\"},{\"key\":\"quotaAndLimits.forceDenyAllDDL\",\"value\":\"false\",\"source\":\"FileSource\"}]}",
+    "create_collection": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "create_role": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "create_snapshot": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "create_user": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "drop_restored": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "drop_role": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "drop_snapshot": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "drop_user": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "flush_after_snap": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "flush_before_snap": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "grant_privilege_Search": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "grant_role": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "healthz": "OK",
+    "insert_3_more": {
+      "result": {
+        "cost": 0,
+        "ids": [
+          8,
+          9,
+          10
+        ],
+        "insert_count": 3
+      },
+      "status": "ok"
+    },
+    "insert_8": {
+      "result": {
+        "cost": 0,
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "insert_count": 8
+      },
+      "status": "ok"
+    },
+    "list_roles": {
+      "result": [
+        "admin",
+        "demo_role",
+        "public"
+      ],
+      "status": "ok"
+    },
+    "list_users": {
+      "result": [
+        "demo_writer",
+        "root"
+      ],
+      "status": "ok"
+    },
+    "load_collection": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "load_restored": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "metrics": {
+      "line_count": 13701,
+      "sample": {
+        "go_goroutines": [
+          "go_goroutines 625"
+        ],
+        "milvus_proxy_insert_v2_req_count": [],
+        "milvus_proxy_search_v2_req_count": [],
+        "process_resident_memory_bytes": [
+          "process_resident_memory_bytes 4.86121472e+08"
+        ]
+      }
+    },
+    "no_auth_denied": {
+      "error": "MilvusException: <MilvusException: (code=2, message=Fail connecting to server on 127.0.0.1:29530, illegal connection params or server unavailable)>",
+      "status": "error"
+    },
+    "restore_snapshot": {
+      "result": {
+        "job_id": "471358482925235415",
+        "state": "RestoreSnapshotJobInfo(job_id=471358482925235415, snapshot_name='snap_21_prod', db_name='default', collection_name='demo_21_prod_restored', state='RestoreSnapshotCompleted', progress=100, reason='', start_time=1798089941406, time_cost=4656)"
+      },
+      "status": "ok"
+    },
+    "restored_ids": {
+      "result": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "ok"
+    },
+    "revoke_privilege": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "revoke_role": {
+      "result": "(ok)",
+      "status": "ok"
+    },
+    "root_auth": {
+      "databases": [
+        "default"
+      ],
+      "server_version": "3.0.7",
+      "status": "ok"
+    },
+    "source_ids": {
+      "result": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "ok"
+    },
+    "writer_create_collection_denied": {
+      "error": "_MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:\n\tstatus = StatusCode.PERMISSION_DENIED\n\tdetails = \"PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n\tdebug_error_string = \"PERMISSION_DENIED:PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n>",
+      "status": "error"
+    },
+    "writer_search": {
+      "result": [
+        []
+      ],
+      "status": "ok"
+    }
+  },
+  "timestamp_utc": "2026-12-24T05:25:26.195138+00:00",
+  "uri": "http://127.0.0.1:29530"
+}

@@ -1,0 +1,100 @@
+{
+  "article": 21,
+  "backup_tool_reference": "evidence/s1-probes/backup-restore/backup-restore.md (milvus-backup 0.6.0, S1实测)",
+  "config": {
+    "quota": "{\"configs\":[{\"key\":\"quotaAndLimits.forceDenyAllDDL\",\"value\":\"true\",\"source\":\"FileSource\"},{\"key\":\"common.security.authorizationEnabled\",\"value\":\"true\",\"source\":\"FileSource\"}]}",
+    "rbac": "{\"configs\":[{\"key\":\"common.security.authorizationEnabled\",\"value\":\"true\",\"source\":\"FileSource\"},{\"key\":\"common.security.adminAuthEnabled\",\"value\":\"false\",\"source\":\"FileSource\"},{\"key\":\"quotaAndLimits.forceDenyAllDDL\",\"value\":\"false\",\"source\":\"FileSource\"}]}"
+  },
+  "healthz": {
+    "quota": "OK",
+    "rbac": "OK"
+  },
+  "instance_tag": "rbac",
+  "metrics": {
+    "quota": {
+      "line_count": 12639,
+      "sample": {
+        "go_goroutines": [
+          "go_goroutines 625"
+        ],
+        "milvus_proxy_req_count": [
+          "milvus_proxy_req_count{cause=\"\",collection_name=\"\",db_name=\"\",function_name=\"Connect\",node_id=\"2\",rg=\"\",status=\"success\"} 2",
+          "milvus_proxy_req_count{cause=\"\",collection_name=\"\",db_name=\"\",function_name=\"Connect\",node_id=\"2\",rg=\"\",status=\"total\"} 2"
+        ],
+        "milvus_querynode_entity_num": [
+          "milvus_querynode_entity_num{collection_id=\"471358482923914287\",collection_name=\"demo_21_prod_probe\",db_name=\"default\",node_id=\"2\",segment_state=\"Growing\"} 0",
+          "milvus_querynode_entity_num{collection_id=\"471358482923914287\",collection_name=\"demo_21_prod_probe\",db_name=\"default\",node_id=\"2\",segment_state=\"Sealed\"} 11"
+        ],
+        "process_resident_memory_bytes": [
+          "process_resident_memory_bytes 6.07440896e+08"
+        ]
+      }
+    },
+    "rbac": {
+      "line_count": 13701,
+      "sample": {
+        "go_goroutines": [
+          "go_goroutines 625"
+        ],
+        "milvus_proxy_insert_v2_req_count": [],
+        "milvus_proxy_search_v2_req_count": [],
+        "process_resident_memory_bytes": [
+          "process_resident_memory_bytes 4.86121472e+08"
+        ]
+      }
+    }
+  },
+  "no_auth_denied": {
+    "error": "MilvusException: <MilvusException: (code=2, message=Fail connecting to server on 127.0.0.1:29530, illegal connection params or server unavailable)>",
+    "status": "error"
+  },
+  "quota_triggered": {
+    "error": "MilvusException: <MilvusException: (code=9, message=quota exceeded[reason=rate type: DDLCollection])>",
+    "status": "error"
+  },
+  "recovery": {
+    "restore_ok": true,
+    "restored_ids": {
+      "result": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "ok"
+    },
+    "snapshot_ok": true,
+    "source_ids": {
+      "result": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "ok"
+    }
+  },
+  "root_auth": {
+    "databases": [
+      "default"
+    ],
+    "server_version": "3.0.7",
+    "status": "ok"
+  },
+  "writer_create_collection_denied": {
+    "error": "_MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:\n\tstatus = StatusCode.PERMISSION_DENIED\n\tdetails = \"PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n\tdebug_error_string = \"PERMISSION_DENIED:PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n>",
+    "status": "error"
+  },
+  "writer_search_ok": true
+}

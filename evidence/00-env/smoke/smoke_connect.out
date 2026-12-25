@@ -1,0 +1,9 @@
+{
+  "database": "demo_blog",
+  "databases": [
+    "default",
+    "demo_blog"
+  ],
+  "milvus_uri": "http://127.0.0.1:19530",
+  "server_version": "3.0.7"
+}

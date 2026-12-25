@@ -1,0 +1,130 @@
+{
+  "bucket": "demo-ext-parquet",
+  "collection": "demo_11_external_parquet",
+  "database": "(default)",
+  "dim": 128,
+  "probe_tag": "probe-storage",
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "seed": 20261223,
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "bucket": {
+      "create": "Bucket created successfully `probe/demo-ext-parquet`.",
+      "part000": "`/tmp/part-000.parquet` -> `probe/demo-ext-parquet/data/part-000.parquet`\nTotal: 4.47 KiB, Transferred: 4.47 KiB, Speed: 375.42 KiB/s"
+    },
+    "create_external": {
+      "elapsed_ms": 1769.03,
+      "external_source": "s3://demo-ext-parquet/data/",
+      "index": "vec AUTOINDEX COSINE"
+    },
+    "describe": {
+      "auto_id": true,
+      "consistency_level_name": "Bounded",
+      "external_source": "s3://demo-ext-parquet/data/",
+      "external_spec": "{\"extfs\":{\"access_key_id\":\"***\",\"access_key_value\":\"***\",\"cloud_provider\":\"minio\",\"endpoint_url\":\"http://minio:9000\",\"region\":\"us-east-1\",\"use_ssl\":\"false\"},\"format\":\"parquet\"}",
+      "fields": [
+        "__virtual_pk__",
+        "id",
+        "vec",
+        "title"
+      ]
+    },
+    "minio_usage": "6.9KiB\t2 objects\tdemo-ext-parquet/data",
+    "normal_collection_compare": {
+      "create_ms": 1363.68,
+      "external_create_ms": 1769.03,
+      "external_refresh_1_ms": 1013.96,
+      "external_refresh_2_ms": 1018.1,
+      "flush_ms": 1515.17,
+      "insert_ms": 6.23,
+      "query_count": 7,
+      "total_ms": 2885.08
+    },
+    "read_after_refresh_1": {
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "query_count": 5,
+      "reload_ms": 3072.92,
+      "search_top3": [
+        {
+          "distance": 1.0,
+          "id": 3,
+          "title": "ext-parquet-0002"
+        },
+        {
+          "distance": 0.745211,
+          "id": 5,
+          "title": "ext-parquet-0004"
+        },
+        {
+          "distance": 0.738726,
+          "id": 4,
+          "title": "ext-parquet-0003"
+        }
+      ]
+    },
+    "read_after_refresh_2": {
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "query_count": 7,
+      "reload_ms": 2047.3,
+      "search_top3": [
+        {
+          "distance": 1.0,
+          "id": 3,
+          "title": "ext-parquet-0002"
+        },
+        {
+          "distance": 0.745211,
+          "id": 5,
+          "title": "ext-parquet-0004"
+        },
+        {
+          "distance": 0.74018,
+          "id": 7,
+          "title": "ext-parquet-0006"
+        }
+      ]
+    },
+    "readonly_insert": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=insert operation is not supported for external collection demo_11_external_parquet: invalid parameter)>",
+      "status": "rejected"
+    },
+    "refresh_1": {
+      "elapsed_ms": 1013.96,
+      "job_id": 471333122066757543,
+      "state": "RefreshExternalCollectionJobInfo(job_id=471333122066757543, collection_name='demo_11_external_parquet', state='RefreshCompleted', progress=100, reason='', external_source='s3://demo-ext-parquet/data/', start_time=1797993232145, end_time=1797993232373, external_spec='{\"extfs\":{\"access_key_id\":\"***\",\"access_key_value\":\"***\",\"cloud_provider\":\"minio\",\"endpoint_url\":\"http://minio:9000\",\"region\":\"us-eas"
+    },
+    "refresh_2": {
+      "elapsed_ms": 1018.1,
+      "job_id": 471333122067257602,
+      "state": "RefreshExternalCollectionJobInfo(job_id=471333122067257602, collection_name='demo_11_external_parquet', state='RefreshCompleted', progress=100, reason='', external_source='s3://demo-ext-parquet/data/', start_time=1797993237029, end_time=1797993237178, external_spec='{\"extfs\":{\"access_key_id\":\"***\",\"access_key_value\":\"***\",\"cloud_provider\":\"minio\",\"endpoint_url\":\"http://minio:9000\",\"region\":\"us-eas"
+    },
+    "refresh_only_no_reload": {
+      "query_count": 5
+    },
+    "upload_part1": "`/tmp/part-001.parquet` -> `probe/demo-ext-parquet/data/part-001.parquet`\nTotal: 2.40 KiB, Transferred: 2.40 KiB, Speed: 215.99 KiB/s"
+  },
+  "summary": {
+    "first_read_rows": 5,
+    "note": "refresh 完成后必须 release_collection + load_collection 才能让 QueryNode 看到新 segment。",
+    "readonly": "rejected",
+    "refresh_only_no_reload_rows": 5,
+    "second_read_rows": 7
+  },
+  "uri": "http://127.0.0.1:29530"
+}

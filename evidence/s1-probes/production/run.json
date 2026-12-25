@@ -1,0 +1,178 @@
+{
+  "date_utc": "2026-12-23T01:48:53.115776+00:00",
+  "uri": "http://127.0.0.1:29530",
+  "instance": "probe-rbac (T0.11 temporary)",
+  "steps": {
+    "no_auth": {
+      "status": "error",
+      "error": "MilvusException: <MilvusException: (code=2, message=Fail connecting to server on 127.0.0.1:29530, illegal connection params or server unavailable)>"
+    },
+    "root_auth": {
+      "status": "ok",
+      "server_version": "3.0.7",
+      "databases": [
+        "default"
+      ]
+    },
+    "create_user": {
+      "status": "ok",
+      "result": null
+    },
+    "create_role": {
+      "status": "ok",
+      "result": null
+    },
+    "create_collection": {
+      "status": "ok",
+      "result": null
+    },
+    "grant_privilege": {
+      "status": "ok",
+      "result": null
+    },
+    "grant_role": {
+      "status": "ok",
+      "result": null
+    },
+    "list_users": {
+      "status": "ok",
+      "result": [
+        "demo_writer",
+        "root"
+      ]
+    },
+    "list_roles": {
+      "status": "ok",
+      "result": [
+        "admin",
+        "demo_role",
+        "public"
+      ]
+    },
+    "writer_search": {
+      "status": "ok",
+      "result": [
+        []
+      ]
+    },
+    "writer_create_collection_denied": {
+      "status": "error",
+      "error": "_MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:\n\tstatus = StatusCode.PERMISSION_DENIED\n\tdetails = \"PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n\tdebug_error_string = \"PERMISSION_DENIED:PrivilegeCreateCollection: permission deny to demo_writer in the `default` database\"\n>"
+    },
+    "ddl_rate_burst": [
+      {
+        "i": 0,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      },
+      {
+        "i": 1,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      },
+      {
+        "i": 2,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      },
+      {
+        "i": 3,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      },
+      {
+        "i": 4,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      },
+      {
+        "i": 5,
+        "status": "ok",
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "snapshot_restore_check": {
+      "status": "ok",
+      "result": {
+        "before_restore": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "after_restore": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "job_state": "RestoreSnapshotJobInfo(job_id=471332427447414186, snapshot_name='rbac_probe_snap', db_name='default', collection_name='demo_rbac_restored', state='RestoreSnapshotCompleted', progress=100, reason='', start_time=1797990563445, time_cost=4864)"
+      }
+    },
+    "revoke_role": {
+      "status": "ok",
+      "result": null
+    },
+    "revoke_privilege": {
+      "status": "ok",
+      "result": null
+    },
+    "drop_user": {
+      "status": "ok",
+      "result": null
+    },
+    "drop_role": {
+      "status": "ok",
+      "result": null
+    },
+    "drop_collection": {
+      "status": "ok",
+      "result": null
+    },
+    "drop_restored": {
+      "status": "ok",
+      "result": null
+    },
+    "healthz": {
+      "status": "ok",
+      "result": "OK"
+    },
+    "metrics": {
+      "status": "ok",
+      "result": {
+        "line_count": 4266,
+        "sample": [
+          "# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.",
+          "# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent",
+          "# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes",
+          "# HELP go_goroutines Number of goroutines that currently exist.",
+          "# HELP go_info Information about the Go environment.",
+          "# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes."
+        ]
+      }
+    }
+  }
+}

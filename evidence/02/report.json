@@ -1,0 +1,54 @@
+{
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "status": "done",
+  "steps": {
+    "attu": {
+      "body": "{\"error\":\"Authentication required\"}",
+      "screenshot": "not_captured_auth_required",
+      "status_code": 401
+    },
+    "compose_facts_lines": 26,
+    "connect": {
+      "database": "demo_blog",
+      "default_db_collection_count": 3,
+      "default_db_note": "仅记录数量，既有业务集合名按 needs §12 合规要求不输出",
+      "demo_blog_collections": [],
+      "server_version": "3.0.7"
+    },
+    "containers": [
+      "milvus-standalone\tmilvusdb/milvus:v3.0.7\t0.0.0.0:9091->9091/tcp, :::9091->9091/tcp, 0.0.0.0:19530->19530/tcp, :::19530->19530/tcp\tUp 28 hours (healthy)",
+      "db-attu\tzilliz/attu:v3.0.0\t0.0.0.0:3034->3000/tcp, :::3034->3000/tcp\tUp 3 weeks",
+      "milvus-minio\tmilvusdb/minio:RELEASE.2024-12-18T13-15-44Z\t0.0.0.0:9000-9001->9000-9001/tcp, :::9000-9001->9000-9001/tcp\tUp 28 hours (healthy)",
+      "milvus-etcd\tquay.io/coreos/etcd:v3.5.25\t2379-2380/tcp\tUp 28 hours (healthy)"
+    ],
+    "error_cases": {
+      "bogus_token_auth_off": {
+        "collections": [],
+        "status": "accepted_because_authorizationEnabled_is_false"
+      },
+      "container_localhost": {
+        "command": "docker exec milvus-minio curl -sS -m 3 http://127.0.0.1:9091/healthz",
+        "message": "curl: (7) Failed to connect to 127.0.0.1 port 9091 after 0 ms: Could not connect to server"
+      },
+      "http_port_9091": {
+        "error_type": "MilvusException",
+        "message": "<MilvusException: (code=2, message=Fail connecting to server on 127.0.0.1:9091, illegal connection params or server unavailable)>"
+      }
+    },
+    "freeze_excerpt": [
+      "dashscope==2.1.7",
+      "numpy==2.5.5",
+      "pandas==3.1.2",
+      "pyarrow==27.0.0",
+      "pymilvus==3.0.5",
+      "python-dotenv==1.2.4",
+      "requests==2.34.2"
+    ],
+    "healthz": {
+      "body": "OK",
+      "status_code": 200
+    },
+    "opt_db_entries": 16
+  }
+}

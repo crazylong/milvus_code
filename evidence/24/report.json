@@ -1,0 +1,375 @@
+{
+  "cleanup": {
+    "lite_dir_removed": true,
+    "remote_collection_dropped": true
+  },
+  "parity": {
+    "distance_max_abs_diff": 0.0,
+    "filtered_ids_equal": true,
+    "filtered_ids_lite": [
+      15,
+      145,
+      10
+    ],
+    "filtered_ids_remote": [
+      15,
+      145,
+      10
+    ],
+    "lite_top5_ids": [
+      7,
+      158,
+      178,
+      15,
+      145
+    ],
+    "remote_top5_ids": [
+      7,
+      158,
+      178,
+      15,
+      145
+    ],
+    "top5_ids_equal": true
+  },
+  "steps": {
+    "lite": {
+      "feature_probes": {
+        "add_collection_field": {
+          "error": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNIMPLEMENTED\n\tdetails = \"Method not implemented!\"\n\tdebug_error_string = \"UNIMPLEMENTED:Method not implemented!\"\n>",
+          "status": "error"
+        },
+        "bm25_function": {
+          "error": "MilvusException: <MilvusException: (code=6, message=field 'body' uses Milvus type Text which MilvusLite does not support. Phase 10.2 supports: BOOL, INT8/16/32/64, FLOAT, DOUBLE, VARCHAR, JSON, ARRAY, GEOMETRY, TIMESTAMPTZ, FLOAT_VECTOR, SPARSE_FLOAT_VECTOR.)>",
+          "status": "error"
+        },
+        "consistency_strong": {
+          "result": {
+            "query": [
+              {
+                "id": 0
+              }
+            ]
+          },
+          "status": "ok"
+        },
+        "external_collection": {
+          "error": "MilvusException: <MilvusException: (code=6, message=schema has no primary key field)>",
+          "status": "error"
+        },
+        "snapshot_api": {
+          "error": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNIMPLEMENTED\n\tdetails = \"Method not implemented!\"\n\tdebug_error_string = \"UNIMPLEMENTED:Method not implemented!\"\n>",
+          "status": "error"
+        },
+        "text_field": {
+          "error": "MilvusException: <MilvusException: (code=6, message=field 'body' uses Milvus type Text which MilvusLite does not support. Phase 10.2 supports: BOOL, INT8/16/32/64, FLOAT, DOUBLE, VARCHAR, JSON, ARRAY, GEOMETRY, TIMESTAMPTZ, FLOAT_VECTOR, SPARSE_FLOAT_VECTOR.)>",
+          "status": "error"
+        }
+      },
+      "flow": {
+        "collection": "demo_24_local",
+        "steps": {
+          "count_after_delete_flush": {
+            "result": 198,
+            "status": "ok"
+          },
+          "count_after_delete_immediate": {
+            "result": 198,
+            "status": "ok"
+          },
+          "count_before_delete": {
+            "result": 200,
+            "status": "ok"
+          },
+          "create_ms": 511.59,
+          "delete": {
+            "result": [
+              0,
+              1
+            ],
+            "status": "ok"
+          },
+          "delete_ms": 2.54,
+          "describe": {
+            "result": [
+              "id",
+              "vec",
+              "title",
+              "category",
+              "score"
+            ],
+            "status": "ok"
+          },
+          "filtered_top3": [
+            {
+              "category": "storage",
+              "distance": 0.17486,
+              "id": 15
+            },
+            {
+              "category": "storage",
+              "distance": 0.197441,
+              "id": 145
+            },
+            {
+              "category": "storage",
+              "distance": 0.214541,
+              "id": 10
+            }
+          ],
+          "flush": {
+            "result": "(ok)",
+            "status": "ok"
+          },
+          "flush_after_delete": {
+            "result": "(ok)",
+            "status": "ok"
+          },
+          "ids_after_delete_flush": {
+            "result": [
+              2
+            ],
+            "status": "ok"
+          },
+          "ids_after_delete_immediate": {
+            "result": [
+              2
+            ],
+            "status": "ok"
+          },
+          "insert_ms": 16.15,
+          "inserted": 200,
+          "query_ids_lt5": {
+            "result": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "status": "ok"
+          },
+          "search_ms": 2.93,
+          "search_top5": [
+            {
+              "category": "schema",
+              "distance": 0.0,
+              "id": 7,
+              "title": "demo-doc-0007"
+            },
+            {
+              "category": "governance",
+              "distance": 0.132174,
+              "id": 158,
+              "title": "demo-doc-0158"
+            },
+            {
+              "category": "governance",
+              "distance": 0.162802,
+              "id": 178,
+              "title": "demo-doc-0178"
+            },
+            {
+              "category": "storage",
+              "distance": 0.17486,
+              "id": 15,
+              "title": "demo-doc-0015"
+            },
+            {
+              "category": "storage",
+              "distance": 0.197441,
+              "id": 145,
+              "title": "demo-doc-0145"
+            }
+          ],
+          "search_top5_after_delete": [
+            {
+              "distance": 0.0,
+              "id": 7,
+              "title": "demo-doc-0007"
+            },
+            {
+              "distance": 0.132174,
+              "id": 158,
+              "title": "demo-doc-0158"
+            },
+            {
+              "distance": 0.162802,
+              "id": 178,
+              "title": "demo-doc-0178"
+            },
+            {
+              "distance": 0.17486,
+              "id": 15,
+              "title": "demo-doc-0015"
+            },
+            {
+              "distance": 0.197441,
+              "id": 145,
+              "title": "demo-doc-0145"
+            }
+          ]
+        }
+      },
+      "server_version": {
+        "result": "milvus_lite-3.2.2",
+        "status": "ok"
+      }
+    },
+    "remote": {
+      "flow": {
+        "collection": "demo_24_lite_parity",
+        "steps": {
+          "count_after_delete_flush": {
+            "result": 198,
+            "status": "ok"
+          },
+          "count_after_delete_immediate": {
+            "result": 200,
+            "status": "ok"
+          },
+          "count_before_delete": {
+            "result": 200,
+            "status": "ok"
+          },
+          "create_ms": 1365.64,
+          "delete": {
+            "result": {
+              "cost": 0,
+              "delete_count": 2
+            },
+            "status": "ok"
+          },
+          "delete_ms": 2.79,
+          "describe": {
+            "result": [
+              "id",
+              "vec",
+              "title",
+              "category",
+              "score"
+            ],
+            "status": "ok"
+          },
+          "filtered_top3": [
+            {
+              "category": "storage",
+              "distance": 0.17486,
+              "id": 15
+            },
+            {
+              "category": "storage",
+              "distance": 0.197441,
+              "id": 145
+            },
+            {
+              "category": "storage",
+              "distance": 0.214541,
+              "id": 10
+            }
+          ],
+          "flush": {
+            "result": "(ok)",
+            "status": "ok"
+          },
+          "flush_after_delete": {
+            "result": "(ok)",
+            "status": "ok"
+          },
+          "ids_after_delete_flush": {
+            "result": [
+              2
+            ],
+            "status": "ok"
+          },
+          "ids_after_delete_immediate": {
+            "result": [
+              2
+            ],
+            "status": "ok"
+          },
+          "insert_ms": 10.45,
+          "inserted": 200,
+          "query_ids_lt5": {
+            "result": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "status": "ok"
+          },
+          "search_ms": 5.7,
+          "search_top5": [
+            {
+              "category": "schema",
+              "distance": 0.0,
+              "id": 7,
+              "title": "demo-doc-0007"
+            },
+            {
+              "category": "governance",
+              "distance": 0.132174,
+              "id": 158,
+              "title": "demo-doc-0158"
+            },
+            {
+              "category": "governance",
+              "distance": 0.162802,
+              "id": 178,
+              "title": "demo-doc-0178"
+            },
+            {
+              "category": "storage",
+              "distance": 0.17486,
+              "id": 15,
+              "title": "demo-doc-0015"
+            },
+            {
+              "category": "storage",
+              "distance": 0.197441,
+              "id": 145,
+              "title": "demo-doc-0145"
+            }
+          ],
+          "search_top5_after_delete": [
+            {
+              "distance": 0.0,
+              "id": 7,
+              "title": "demo-doc-0007"
+            },
+            {
+              "distance": 0.132174,
+              "id": 158,
+              "title": "demo-doc-0158"
+            },
+            {
+              "distance": 0.162802,
+              "id": 178,
+              "title": "demo-doc-0178"
+            },
+            {
+              "distance": 0.17486,
+              "id": 15,
+              "title": "demo-doc-0015"
+            },
+            {
+              "distance": 0.197441,
+              "id": 145,
+              "title": "demo-doc-0145"
+            }
+          ]
+        }
+      },
+      "server_version": {
+        "result": "3.0.7",
+        "status": "ok"
+      }
+    }
+  },
+  "versions": {
+    "milvus_lite": "3.2.2",
+    "pymilvus": "3.0.5"
+  }
+}

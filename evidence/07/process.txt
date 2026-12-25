@@ -1,0 +1,4 @@
+PID COMMAND         COMMAND
+      1 tini            /tini -- milvus run standalone
+      8 milvus          milvus run standalone
+  45968 ps              ps -eo pid,comm,args

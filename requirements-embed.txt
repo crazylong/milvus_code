@@ -1,0 +1,2 @@
+# Local embedding environment: /opt/envs/milvus-embed (Python 3.13)
+sentence-transformers==6.3.0

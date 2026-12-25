@@ -1,0 +1,115 @@
+{
+  "parts": {
+    "snap": {
+      "mode": "snap",
+      "server_version": "3.0.7",
+      "status": "done",
+      "steps": {
+        "after_mutation": {
+          "ids": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "drop_and_gc_note": {
+          "note": "GC 为后台异步；仅记录 5 秒后的对象数，不推算回收延迟",
+          "remaining_snapshots": [],
+          "snapshot_object_lines_5s_after_drop": 0,
+          "snapshot_object_lines_before_drop": 2
+        },
+        "initial": {
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "list_describe": {
+          "details": [
+            {
+              "collection_name": "demo_12_snapshot_src",
+              "create_ts": 471356710308544515,
+              "name": "snap_article_12",
+              "partition_names": [
+                "_default"
+              ],
+              "s3_location": "minio://minio:9000/a-bucket/files/snapshots/471334137023872243/metadata/471334137025113302.json"
+            }
+          ],
+          "names": [
+            "snap_article_12"
+          ]
+        },
+        "pin_unpin": {
+          "pin_id": 1162486713109381841,
+          "status": "ok"
+        },
+        "restore": {
+          "job_id": 471334137025153383,
+          "restored_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "state": "RestoreSnapshotJobInfo(job_id=471334137025153383, snapshot_name='snap_article_12', db_name='default', collection_name='demo_12_snapshot_restored', state='RestoreSnapshotCompleted', progress=100, reason='', start_time=1798083166090, time_cost=5723)"
+        }
+      },
+      "uri": "http://127.0.0.1:29530"
+    },
+    "storage": {
+      "mode": "storage",
+      "server_version": "3.0.7",
+      "status": "done",
+      "steps": {
+        "minio_tree": {
+          "has_manifest_prefix": true,
+          "object_lines": 40,
+          "sample": [
+            "[2026-12-23 03:35:08 UTC] 1.1KiB STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_data/0_266fbf0d-d7e2-40d8-b0cb-131e06fb131b.parquet",
+            "[2026-12-23 03:35:08 UTC]   543B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_data/1_caba06ff-9bca-4e86-99d4-a25fc7cdc824.parquet",
+            "[2026-12-23 03:35:08 UTC]   460B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_data/2_fe01e0d1-ce6d-4953-8b58-500227451fc3.parquet",
+            "[2026-12-23 03:35:08 UTC]   480B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_data/3_2aca2a6d-e280-402b-9654-2ce970f6639a.parquet",
+            "[2026-12-23 03:35:08 UTC]   416B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_data/4_f8334d98-aa82-45ab-b80f-744790d32a3c.parquet",
+            "[2026-12-23 03:35:08 UTC] 3.1KiB STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_metadata/manifest-1.avro",
+            "[2026-12-23 03:35:08 UTC]   186B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_stats/bloom_filter.100/1",
+            "[2026-12-23 03:35:08 UTC]   184B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_stats/bloom_filter.100/471334096239006131",
+            "[2026-12-23 03:35:08 UTC]   124B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_stats/bm25.104/1",
+            "[2026-12-23 03:35:08 UTC]   124B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239006130/_stats/bm25.104/471334096239006132",
+            "[2026-12-23 03:35:09 UTC] 1.1KiB STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239007137/_data/0_639bd091-1497-4aea-917e-21e95e30ec08.parquet",
+            "[2026-12-23 03:35:09 UTC]   543B STANDARD files/insert_log/471334096238806090/471334096238806091/471334096239007137/_data/1_88b2dc7c-9f72-41a0-a956-d43b968acb83.parquet"
+          ]
+        },
+        "text_proof": {
+          "created_with_text": true,
+          "returned_chars": 190,
+          "roundtrip_equal": true
+        },
+        "user_yaml": "common:\n  storage:\n    useLoonFFI: true"
+      },
+      "uri": "http://127.0.0.1:29530"
+    }
+  },
+  "status": "done"
+}

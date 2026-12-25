@@ -1,0 +1,365 @@
+{
+  "admin": {
+    "health_19530": {
+      "head": "404 page not found",
+      "http_status": 404
+    },
+    "health_9091": {
+      "bytes": 2,
+      "head": "OK",
+      "http_status": 200
+    },
+    "metrics_9091": {
+      "bytes": 2123724,
+      "http_status": 200
+    }
+  },
+  "errors": {
+    "bad_route": {
+      "elapsed_ms": 1.21,
+      "http_status": 404,
+      "json": null,
+      "raw": "404 page not found"
+    },
+    "invalid_filter": {
+      "elapsed_ms": 2.12,
+      "http_status": 200,
+      "json": {
+        "code": 1100,
+        "message": "failed to create query plan: cannot parse expression: category == \"storage: line 1:20 mismatched input '<EOF>' expecting {'(', '[', '{', EXISTS, TEXTMATCH, TEXTMATCHFUZZY, PHRASEMATCH, RANDOMSAMPLE, MATCH_ALL, MATCH_ANY, MATCH_LEAST, MATCH_MOST, MATCH_EXACT, INTERVAL, ISO, MINIMUM_SHOULD_MATCH, THRESHOLD, '+', '-', '~', NOT, EmptyArray, JSONContains, JSONContainsAll, JSONContainsAny, ArrayContains, ArrayContainsAll, ArrayContainsAny, ArrayLength, ElementFilter, STEuqals, STTouches, STOverlaps, STCrosses, STContains, STIntersects, STWithin, STDWithin, STIsValid, BooleanConstant, IntegerConstant, FloatingConstant, Identifier, '$meta', StringLiteral, RawStringLiteral, JSONIdentifier, StructIndexFieldIdentifier, StructFieldIdentifier, StructSubFieldIdentifier}: query plan failed: invalid parameter"
+      },
+      "raw": "{\"code\":1100,\"message\":\"failed to create query plan: cannot parse expression: category == \\\"storage: line 1:20 mismatched input '\\u003cEOF\\u003e' expecting {'(', '[', '{', EXISTS, TEXTMATCH, TEXTMATCHFUZZY, PHRASEMATCH, RANDOMSAMPLE, MATCH_ALL, MATCH_ANY, MATCH_LEAST, MATCH_MOST, MATCH_EXACT, INTERVAL, ISO, MINIMUM_SHOULD_MATCH, THRESHOLD, '+', '-', '~', NOT, EmptyArray, JSONContains, JSONContainsAll, JSONContainsAny, ArrayContains, ArrayContainsAll, ArrayContainsAny, ArrayLength, ElementFilter, STEuqals, STTouches, STOverlaps, STCrosses, STContains, STIntersects, STWithin, STDWithin, STIsVali"
+    },
+    "missing_max_length": {
+      "elapsed_ms": 2.49,
+      "http_status": 200,
+      "json": {
+        "code": 1101,
+        "message": "type param(max_length) should be specified for the field(title) of collection demo_25_rest: missing parameter"
+      },
+      "raw": "{\"code\":1101,\"message\":\"type param(max_length) should be specified for the field(title) of collection demo_25_rest: missing parameter\"}"
+    },
+    "params_index_type": {
+      "elapsed_ms": 4.07,
+      "http_status": 200,
+      "json": {
+        "code": 1100,
+        "message": "only metric type can be passed when use AutoIndex: invalid parameter"
+      },
+      "raw": "{\"code\":1100,\"message\":\"only metric type can be passed when use AutoIndex: invalid parameter\"}"
+    },
+    "search_missing_collection": {
+      "elapsed_ms": 2.79,
+      "http_status": 200,
+      "json": {
+        "code": 100,
+        "message": "can't find collection[database=demo_blog][collection=demo_25_not_exist]"
+      },
+      "raw": "{\"code\":100,\"message\":\"can't find collection[database=demo_blog][collection=demo_25_not_exist]\"}"
+    }
+  },
+  "steps": {
+    "count": {
+      "elapsed_ms": 3.06,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "cost": 0,
+        "data": [
+          {
+            "count(*)": 20
+          }
+        ]
+      },
+      "raw": "{\"code\":0,\"cost\":0,\"data\":[{\"count(*)\":20}]}\n"
+    },
+    "count_after_delete": {
+      "elapsed_ms": 2.3,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "cost": 0,
+        "data": [
+          {
+            "count(*)": 20
+          }
+        ]
+      },
+      "raw": "{\"code\":0,\"cost\":0,\"data\":[{\"count(*)\":20}]}\n"
+    },
+    "create": {
+      "elapsed_ms": 44.04,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": {}
+      },
+      "raw": "{\"code\":0,\"data\":{}}"
+    },
+    "create_duplicate": {
+      "elapsed_ms": 9.17,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": {}
+      },
+      "raw": "{\"code\":0,\"data\":{}}"
+    },
+    "delete": {
+      "elapsed_ms": 2.52,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": {
+          "deleteCount": 2
+        }
+      },
+      "raw": "{\"code\":0,\"data\":{\"deleteCount\":2}}"
+    },
+    "describe": {
+      "elapsed_ms": 4.36,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": {
+          "aliases": [],
+          "autoId": false,
+          "collectionID": 471307337647424616,
+          "collectionName": "demo_25_rest",
+          "consistencyLevel": "Bounded",
+          "description": "",
+          "enableDynamicField": false,
+          "externalSource": "",
+          "externalSpec": "",
+          "fields": [
+            {
+              "autoId": false,
+              "clusteringKey": false,
+              "description": "",
+              "id": 100,
+              "name": "id",
+              "nullable": false,
+              "partitionKey": false,
+              "primaryKey": true,
+              "type": "Int64"
+            },
+            {
+              "autoId": false,
+              "clusteringKey": false,
+              "description": "",
+              "id": 101,
+              "name": "vec",
+              "nullable": false,
+              "params": [
+                {
+                  "key": "dim",
+                  "value": "8"
+                }
+              ],
+              "partitionKey": false,
+              "primaryKey": false,
+              "type": "FloatVector"
+            },
+            {
+              "autoId": false,
+              "clusteringKey": false,
+              "description": "",
+              "id": 102,
+              "name": "title",
+              "nullable": false,
+              "params": [
+                {
+                  "key": "max_length",
+                  "value": "64"
+                }
+              ],
+              "partitionKey": false,
+              "primaryKey": false,
+              "type": "VarChar"
+            },
+            {
+              "autoId": false,
+              "clusteringKey": false,
+              "description": "",
+              "id": 103,
+              "name": "category",
+              "nullable": false,
+              "params": [
+                {
+                  "key": "max_length",
+                  "value": "32"
+                }
+              ],
+              "partitionKey": false,
+              "primaryKey": false,
+              "type": "VarChar"
+            }
+          ],
+          "functions": [],
+          "indexes": [
+            {
+              "fieldName": "vec",
+              "indexName": "vec_idx",
+              "metricType": "L2"
+            }
+          ],
+          "load": "LoadStateLoaded",
+          "partitionsNum": 1,
+          "properties": [
+            {
+              "key": "timezone",
+              "value": "UTC"
+            },
+            {
+              "key": "namespace.sharding.enabled",
+              "value": "false"
+            },
+            {
+              "key": "max_field_id",
+              "value": "103"
+            }
+          ],
+          "shardsNum": 1,
+          "structFields": []
+        },
+        "message": ""
+      },
+      "raw": "{\"code\":0,\"data\":{\"aliases\":[],\"autoId\":false,\"collectionID\":471307337647424616,\"collectionName\":\"demo_25_rest\",\"consistencyLevel\":\"Bounded\",\"description\":\"\",\"enableDynamicField\":false,\"externalSource\":\"\",\"externalSpec\":\"\",\"fields\":[{\"autoId\":false,\"clusteringKey\":false,\"description\":\"\",\"id\":100,\"name\":\"id\",\"nullable\":false,\"partitionKey\":false,\"primaryKey\":true,\"type\":\"Int64\"},{\"autoId\":false,\"clusteringKey\":false,\"description\":\"\",\"id\":101,\"name\":\"vec\",\"nullable\":false,\"params\":[{\"key\":\"dim\",\"value\":\"8\"}],\"partitionKey\":false,\"primaryKey\":false,\"type\":\"FloatVector\"},{\"autoId\":false,\"clusterin"
+    },
+    "drop": {
+      "elapsed_ms": 1200.3,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": {}
+      },
+      "raw": "{\"code\":0,\"data\":{}}"
+    },
+    "insert": {
+      "elapsed_ms": 4.87,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "cost": 0,
+        "data": {
+          "insertCount": 20,
+          "insertIds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      },
+      "raw": "{\"code\":0,\"cost\":0,\"data\":{\"insertCount\":20,\"insertIds\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}"
+    },
+    "list_after_drop": {
+      "elapsed_ms": 2.79,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": []
+      },
+      "raw": "{\"code\":0,\"data\":[]}"
+    },
+    "list_body_dbname": {
+      "elapsed_ms": 2.35,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": [
+          "demo_25_rest"
+        ]
+      },
+      "raw": "{\"code\":0,\"data\":[\"demo_25_rest\"]}"
+    },
+    "list_header_dbname": {
+      "elapsed_ms": 2.15,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "data": [
+          "<existing-default-collection-1>",
+          "<existing-default-collection-2>",
+          "<existing-default-collection-3>"
+        ]
+      },
+      "raw": "{\"code\": 0, \"data\": [\"<existing-default-collection-1>\", \"<existing-default-collection-2>\", \"<existing-default-collection-3>\"]}"
+    },
+    "query_filter": {
+      "elapsed_ms": 5.5,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "cost": 0,
+        "data": [
+          {
+            "id": 0,
+            "title": "demo-doc-0000"
+          },
+          {
+            "id": 5,
+            "title": "demo-doc-0005"
+          },
+          {
+            "id": 10,
+            "title": "demo-doc-0010"
+          },
+          {
+            "id": 15,
+            "title": "demo-doc-0015"
+          }
+        ]
+      },
+      "raw": "{\"code\":0,\"cost\":0,\"data\":[{\"id\":0,\"title\":\"demo-doc-0000\"},{\"id\":5,\"title\":\"demo-doc-0005\"},{\"id\":10,\"title\":\"demo-doc-0010\"},{\"id\":15,\"title\":\"demo-doc-0015\"}]}\n"
+    },
+    "search": {
+      "elapsed_ms": 1410.42,
+      "http_status": 200,
+      "json": {
+        "code": 0,
+        "cost": 0,
+        "data": [
+          {
+            "category": "governance",
+            "distance": 0,
+            "id": 3,
+            "title": "demo-doc-0003"
+          },
+          {
+            "category": "upgrade",
+            "distance": 0.12818855,
+            "id": 4,
+            "title": "demo-doc-0004"
+          },
+          {
+            "category": "storage",
+            "distance": 0.21683824,
+            "id": 15,
+            "title": "demo-doc-0015"
+          }
+        ],
+        "topks": [
+          3
+        ]
+      },
+      "raw": "{\"code\":0,\"cost\":0,\"data\":[{\"category\":\"governance\",\"distance\":0,\"id\":3,\"title\":\"demo-doc-0003\"},{\"category\":\"upgrade\",\"distance\":0.12818855,\"id\":4,\"title\":\"demo-doc-0004\"},{\"category\":\"storage\",\"distance\":0.21683824,\"id\":15,\"title\":\"demo-doc-0015\"}],\"topks\":[3]}\n"
+    }
+  }
+}

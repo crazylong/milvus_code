@@ -1,0 +1,217 @@
+{
+  "collection": "demo_13_schema_evolution",
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "add_field_int": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=added field must be nullable, please check it, field name = rank: invalid parameter)>",
+      "status": "error_without_nullable"
+    },
+    "add_field_int_nullable_default": {
+      "fields": [
+        "id",
+        "vec",
+        "title",
+        "category",
+        "rank"
+      ],
+      "query": [
+        {
+          "id": 0,
+          "rank": 0
+        },
+        {
+          "id": 1,
+          "rank": 0
+        },
+        {
+          "id": 2,
+          "rank": 0
+        },
+        {
+          "id": 3,
+          "rank": 0
+        },
+        {
+          "id": 4,
+          "rank": 0
+        }
+      ],
+      "status": "ok"
+    },
+    "after_add_field": {
+      "all_category_null": true,
+      "fields": [
+        "id",
+        "vec",
+        "title",
+        "category"
+      ],
+      "query": [
+        {
+          "category": null,
+          "id": 0,
+          "title": "doc-0"
+        },
+        {
+          "category": null,
+          "id": 1,
+          "title": "doc-1"
+        },
+        {
+          "category": null,
+          "id": 2,
+          "title": "doc-2"
+        },
+        {
+          "category": null,
+          "id": 3,
+          "title": "doc-3"
+        },
+        {
+          "category": null,
+          "id": 4,
+          "title": "doc-4"
+        }
+      ]
+    },
+    "after_drop_field": {
+      "before_drop_query": [
+        {
+          "category": "backfilled",
+          "id": 0
+        },
+        {
+          "category": "backfilled",
+          "id": 1
+        },
+        {
+          "category": "backfilled",
+          "id": 2
+        },
+        {
+          "category": "backfilled",
+          "id": 3
+        },
+        {
+          "category": "backfilled",
+          "id": 4
+        }
+      ],
+      "fields": [
+        "id",
+        "vec",
+        "title",
+        "rank"
+      ],
+      "normal_query": [
+        {
+          "id": 0,
+          "title": "doc-0"
+        },
+        {
+          "id": 1,
+          "title": "doc-1"
+        },
+        {
+          "id": 2,
+          "title": "doc-2"
+        },
+        {
+          "id": 3,
+          "title": "doc-3"
+        },
+        {
+          "id": 4,
+          "title": "doc-4"
+        },
+        {
+          "id": 5,
+          "title": "doc-5"
+        }
+      ],
+      "probes": {
+        "filter_dropped": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: category == \"backfilled\": field category not exist: invalid parameter: invalid parameter)>",
+          "status": "rejected"
+        },
+        "insert_dropped": {
+          "error": "DataNotMatchException: <DataNotMatchException: (code=1, message=Attempt to insert an unexpected field `category` to collection without enabling dynamic field)>",
+          "status": "rejected"
+        },
+        "output_dropped": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=field category not exist: invalid parameter)>",
+          "status": "rejected"
+        }
+      }
+    },
+    "backfill": {
+      "method": "client upsert (external backfill)",
+      "query": [
+        {
+          "category": "backfilled",
+          "id": 0
+        },
+        {
+          "category": "backfilled",
+          "id": 1
+        },
+        {
+          "category": "backfilled",
+          "id": 2
+        },
+        {
+          "category": "backfilled",
+          "id": 3
+        },
+        {
+          "category": "backfilled",
+          "id": 4
+        }
+      ],
+      "upsert": {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upsert_count": 5
+      }
+    },
+    "initial": {
+      "fields": [
+        "id",
+        "vec",
+        "title"
+      ],
+      "insert": {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "insert_count": 5
+      }
+    },
+    "new_insert": {
+      "output_fields": [
+        "id",
+        "vec",
+        "title",
+        "category",
+        "rank"
+      ],
+      "query": [
+        {
+          "category": "new",
+          "id": 5,
+          "title": "doc-5"
+        }
+      ]
+    }
+  }
+}

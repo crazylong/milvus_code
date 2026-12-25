@@ -1,0 +1,192 @@
+{
+  "dimension": 1024,
+  "model": "qwen3-vl-embedding",
+  "status": "done",
+  "steps": {
+    "dimension_config_probe": {
+      "1024": {
+        "actual_dim": 1024,
+        "status": 200
+      },
+      "1536": {
+        "actual_dim": 1536,
+        "status": 200
+      },
+      "2048": {
+        "actual_dim": 2048,
+        "status": 200
+      },
+      "256": {
+        "actual_dim": 256,
+        "status": 200
+      },
+      "2560": {
+        "actual_dim": 2560,
+        "status": 200
+      },
+      "512": {
+        "actual_dim": 512,
+        "status": 200
+      },
+      "768": {
+        "actual_dim": 768,
+        "status": 200
+      }
+    },
+    "embed": {
+      "dimension_probe": {
+        "0": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        },
+        "1": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        },
+        "2": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        },
+        "3": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        },
+        "4": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        },
+        "5": {
+          "fusion": 1024,
+          "image": 1024,
+          "text": 1024
+        }
+      },
+      "rows": 6,
+      "usage": {
+        "calls": 18,
+        "image_tokens": 48,
+        "input_tokens": 602,
+        "total_tokens": 650
+      }
+    },
+    "hybrid": {
+      "rrf_k60": [
+        {
+          "id": 2,
+          "name": "green_mountain",
+          "score": 0.032787
+        },
+        {
+          "id": 1,
+          "name": "blue_lake",
+          "score": 0.032258
+        },
+        {
+          "id": 0,
+          "name": "red_sun",
+          "score": 0.031498
+        }
+      ],
+      "weighted_0.3_text": [
+        {
+          "id": 2,
+          "name": "green_mountain",
+          "score": 1.0
+        },
+        {
+          "id": 1,
+          "name": "blue_lake",
+          "score": 0.735107
+        },
+        {
+          "id": 0,
+          "name": "red_sun",
+          "score": 0.706549
+        }
+      ],
+      "weighted_0.7_text": [
+        {
+          "id": 2,
+          "name": "green_mountain",
+          "score": 1.0
+        },
+        {
+          "id": 1,
+          "name": "blue_lake",
+          "score": 0.713358
+        },
+        {
+          "id": 3,
+          "name": "yellow_stars",
+          "score": 0.699376
+        }
+      ]
+    },
+    "image_to_text": [
+      {
+        "desc": "绿色三角形山峰，森林剪影",
+        "distance": 1.0,
+        "id": 2,
+        "image_path": "evidence/18/images/2_green_mountain.png",
+        "name": "green_mountain"
+      },
+      {
+        "desc": "蓝色矩形湖泊，平静海面",
+        "distance": 0.5028,
+        "id": 1,
+        "image_path": "evidence/18/images/1_blue_lake.png",
+        "name": "blue_lake"
+      },
+      {
+        "desc": "红色圆形太阳，暖色调日落",
+        "distance": 0.4364,
+        "id": 0,
+        "image_path": "evidence/18/images/0_red_sun.png",
+        "name": "red_sun"
+      }
+    ],
+    "milvus_setup": {
+      "dimension": 1024,
+      "rows": 6,
+      "vector_fields": [
+        "image_vector",
+        "text_vector",
+        "fusion_vector"
+      ]
+    },
+    "text_to_image": [
+      {
+        "desc": "蓝色矩形湖泊，平静海面",
+        "distance": 1.0,
+        "id": 1,
+        "image_path": "evidence/18/images/1_blue_lake.png",
+        "name": "blue_lake"
+      },
+      {
+        "desc": "绿色三角形山峰，森林剪影",
+        "distance": 0.3941,
+        "id": 2,
+        "image_path": "evidence/18/images/2_green_mountain.png",
+        "name": "green_mountain"
+      },
+      {
+        "desc": "红色圆形太阳，暖色调日落",
+        "distance": 0.3676,
+        "id": 0,
+        "image_path": "evidence/18/images/0_red_sun.png",
+        "name": "red_sun"
+      }
+    ],
+    "usage_total": {
+      "calls": 21,
+      "image_tokens": 52,
+      "input_tokens": 681,
+      "total_tokens": 733
+    }
+  }
+}

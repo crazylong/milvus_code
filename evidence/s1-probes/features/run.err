@@ -1,0 +1,37 @@
+2026-12-23 09:21:46,713 [ERROR][_log_rpc_error]: RPC error: [query], <MilvusException: (code=1100, message=field extra not exist: invalid parameter)>, <elapsed:2.8ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 456, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 2405, in query
+    check_status(response.status)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/utils.py", line 76, in check_status
+    raise MilvusException.from_status(status)
+pymilvus.exceptions.MilvusException: <MilvusException: (code=1100, message=field extra not exist: invalid parameter)>
+ (decorators.py:472)
+2026-12-23 09:21:46,815 [WARNING][search]: search_aggregation is set; search limit=10 is ignored and bucket count comes from SearchAggregation.size (grpc_handler.py:1457)
+2026-12-23 09:21:46,823 [ERROR][_log_rpc_error]: RPC error: [query], <MilvusException: (code=1100, message=output field 'category' is not allowed: when using aggregation functions (e.g., count(*)), output_fields can only contain aggregation expressions, not regular columns: invalid parameter: invalid parameter)>, <elapsed:1.7ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 456, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 2405, in query
+    check_status(response.status)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/utils.py", line 76, in check_status
+    raise MilvusException.from_status(status)
+pymilvus.exceptions.MilvusException: <MilvusException: (code=1100, message=output field 'category' is not allowed: when using aggregation functions (e.g., count(*)), output_fields can only contain aggregation expressions, not regular columns: invalid parameter: invalid parameter)>
+ (decorators.py:472)

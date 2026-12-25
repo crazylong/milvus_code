@@ -1,0 +1,35 @@
+{
+  "embedding_model": "text-embedding-v3",
+  "judge_model": "qwen-plus",
+  "prompt_version": "ragas-s4-v1",
+  "ragas_version": "0.4.4",
+  "status": "done",
+  "steps": {
+    "delta": {
+      "answer_relevancy": -0.0188,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "faithfulness": 0.01
+    },
+    "pipelines": {
+      "hybrid_rrf": {
+        "answer_relevancy": 0.733,
+        "context_precision": 0.975,
+        "context_recall": 1.0,
+        "faithfulness": 0.9333
+      },
+      "pure_vector": {
+        "answer_relevancy": 0.7518,
+        "context_precision": 0.975,
+        "context_recall": 1.0,
+        "faithfulness": 0.9233
+      }
+    },
+    "setup": {
+      "dimension": 1024,
+      "docs": 15,
+      "questions": 20
+    }
+  },
+  "top_k": 3
+}

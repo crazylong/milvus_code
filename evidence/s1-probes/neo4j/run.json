@@ -1,0 +1,49 @@
+{
+  "date_utc": "2026-12-23T01:47:10.341645+00:00",
+  "uri": "bolt://127.0.0.1:7687",
+  "user": "neo4j",
+  "label": "DemoBlogProbe",
+  "probe_tag": "milvus-blog-s1-20261223",
+  "steps": {
+    "server_version": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.26.32"
+        ]
+      }
+    ],
+    "labels_before": [
+      "Ingredient",
+      "Nutrient",
+      "Population",
+      "Symptom",
+      "Taboo"
+    ],
+    "total_nodes_before": 1458,
+    "readback": [
+      {
+        "name": "milvus-s1-probe",
+        "weight": 7
+      },
+      {
+        "name": "graphrag-probe",
+        "weight": 11
+      }
+    ],
+    "aggregate": {
+      "count": 2,
+      "sum_weight": 18
+    },
+    "probe_nodes_after_cleanup": 0,
+    "labels_after": [
+      "Ingredient",
+      "Nutrient",
+      "Population",
+      "Symptom",
+      "Taboo"
+    ],
+    "total_nodes_after": 1458
+  },
+  "result": "supported"
+}

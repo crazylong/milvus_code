@@ -1,0 +1,6 @@
+/a-bucket
+/a-bucket/files
+/a-bucket/files/insert_log
+/a-bucket/files/insert_log/471331825758766119
+/a-bucket/files/stats_log
+/a-bucket/files/stats_log/471331825758766119

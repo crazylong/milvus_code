@@ -1,0 +1,186 @@
+{
+  "date_utc": "2026-12-23T01:59:53.091342+00:00",
+  "uri": "http://127.0.0.1:29530",
+  "instance": "probe-features (T0.11 temporary, useLoonFFI=true)",
+  "steps": {
+    "setup": {
+      "status": "ok",
+      "rows": 8
+    },
+    "search_aggregation": {
+      "status": "ok",
+      "result": {
+        "hits": "data: [[]]",
+        "agg_buckets": [
+          "AggregationBucket(key=[{'field_name': 'category', 'field_id': 102, 'value': 'A'}], count=1, metrics={'cnt': 1, 'avg_score': 6.0}, hits=0, sub_groups=0)",
+          "AggregationBucket(key=[{'field_name': 'category', 'field_id': 102, 'value': 'B'}], count=1, metrics={'cnt': 1, 'avg_score': 7.0}, hits=0, sub_groups=0)"
+        ]
+      }
+    },
+    "search_group_by_field": {
+      "status": "ok",
+      "result": [
+        [
+          {
+            "id": 6,
+            "distance": 1.0,
+            "entity": {
+              "category": "A",
+              "id": 6
+            }
+          },
+          {
+            "id": 7,
+            "distance": 1.0,
+            "entity": {
+              "category": "B",
+              "id": 7
+            }
+          }
+        ]
+      ]
+    },
+    "query_group_by_field": {
+      "status": "ok",
+      "result": [
+        {
+          "id": 0,
+          "category": "A"
+        },
+        {
+          "id": 1,
+          "category": "B"
+        },
+        {
+          "id": 2,
+          "category": "A"
+        },
+        {
+          "id": 3,
+          "category": "B"
+        },
+        {
+          "id": 4,
+          "category": "A"
+        },
+        {
+          "id": 5,
+          "category": "B"
+        },
+        {
+          "id": 6,
+          "category": "A"
+        },
+        {
+          "id": 7,
+          "category": "B"
+        }
+      ]
+    },
+    "query_group_by": {
+      "status": "ok",
+      "result": [
+        {
+          "id": 0,
+          "category": "A"
+        },
+        {
+          "id": 1,
+          "category": "B"
+        },
+        {
+          "id": 2,
+          "category": "A"
+        },
+        {
+          "id": 3,
+          "category": "B"
+        },
+        {
+          "id": 4,
+          "category": "A"
+        },
+        {
+          "id": 5,
+          "category": "B"
+        },
+        {
+          "id": 6,
+          "category": "A"
+        },
+        {
+          "id": 7,
+          "category": "B"
+        }
+      ]
+    },
+    "function_rerank_chain": {
+      "status": "ok",
+      "result": {
+        "function": "{'name': 'score_rerank', 'description': '', 'type': <FunctionType.RERANK: 3>, 'input_field_names': ['score'], 'output_field_names': [], 'params': {'reranker': 'function'}}",
+        "chain_stage": "4",
+        "search": "data: [[{'id': 3, 'distance': 1.0, 'entity': {'score': 3.0, 'id': 3}}, {'id': 5, 'distance': 1.0, 'entity': {'score': 5.0, 'id': 5}}, {'id': 6, 'distance': 1.0, 'entity': {'score': 6.0, 'id': 6}}, {'id': 7, 'distance': 1.0, 'entity': {'score': 7.0, 'id': 7}}, {'id': 4, 'distance': 0.9999999403953552, 'entity': {'score': 4.0, 'id': 4}}]]"
+      }
+    },
+    "struct_array": {
+      "status": "ok",
+      "result": "{'collection_name': 'demo_adv_probe', 'auto_id': False, 'num_shards': 1, 'description': '', 'fields': [{'field_id': 100, 'name': 'id', 'description': '', 'type': <DataType.INT64: 5>, 'params': {}, 'is_primary': True}, {'field_id': 101, 'name': 'vec', 'description': '', 'type': <DataType.FLOAT_VECTOR: 101>, 'params': {'dim': 8}}, {'field_id': 102, 'name': 'category', 'description': '', 'type': <DataType.VARCHAR: 21>, 'params': {'max_length': 64}}, {'field_id': 103, 'name': 'score', 'description': '', 'type': <DataType.FLOAT: 10>, 'params': {}}, {'field_id': 104, 'name': 'text', 'description': '', 'type': <DataType.TEXT: 25>, 'params': {'enable_analyzer': 'true'}}, {'field_id': 105, 'name': 'attrs', 'description': '', 'type': <DataType.ARRAY: 22>, 'element_type': <DataType.STRUCT: 201>, 'par"
+    },
+    "struct_insert_query": {
+      "status": "ok",
+      "result": {
+        "insert": "{'insert_count': 1, 'ids': [100]}",
+        "rows": [
+          {
+            "id": 100,
+            "attrs": [
+              {
+                "k": "a",
+                "v": 1
+              },
+              {
+                "k": "b",
+                "v": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "text_1000": {
+      "status": "ok",
+      "result": {
+        "requested": 1000,
+        "insert": "{'insert_count': 1, 'ids': [2000]}",
+        "readback_len": 1000
+      }
+    },
+    "text_70000": {
+      "status": "ok",
+      "result": {
+        "requested": 70000,
+        "insert": "{'insert_count': 1, 'ids': [71000]}",
+        "readback_len": 70000
+      }
+    },
+    "emb_list": {
+      "status": "ok",
+      "result": {
+        "placeholder_types": [
+          "EmbListBFloat16Vector",
+          "EmbListBinaryVector",
+          "EmbListFloat16Vector",
+          "EmbListFloatVector",
+          "EmbListInt8Vector",
+          "EmbListSparseFloatVector"
+        ],
+        "struct_field_added": "emb_list"
+      }
+    },
+    "faiss_index_types": [],
+    "faiss_passthrough_create_index": {
+      "status": "error",
+      "error": "MilvusException: <MilvusException: (code=1100, message=invalid parameter[expected=valid index][actual=invalid index type: FAISS_PASSTHROUGH])>"
+    }
+  }
+}

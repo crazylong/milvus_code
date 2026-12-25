@@ -1,0 +1,5 @@
+metric,pure_vector,hybrid_rrf,delta
+context_precision,0.975,0.975,0.0
+context_recall,1.0,1.0,0.0
+faithfulness,0.9233,0.9333,0.01
+answer_relevancy,0.7518,0.733,-0.0188

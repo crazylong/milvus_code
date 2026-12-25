@@ -1,0 +1,21 @@
+2026-12-23 09:48:54,758 [ERROR][_log_rpc_error]: grpc RpcError: [create_collection], <_MultiThreadedRendezvous: StatusCode.PERMISSION_DENIED, PrivilegeCreateCollection: permission deny to demo_writer in the `default` database>, <elapsed:1.5ms>
+Traceback:
+Traceback (most recent call last):
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 518, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 565, in handler
+    return func(self, *args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 422, in handler
+    raise e from e
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/decorators.py", line 419, in handler
+    return func(*args, **kwargs)
+  File "/opt/envs/milvus/lib/python3.13/site-packages/pymilvus/client/grpc_handler.py", line 515, in create_collection
+    status = rf.result()
+  File "/opt/envs/milvus/lib/python3.13/site-packages/grpc/_channel.py", line 883, in result
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+	status = StatusCode.PERMISSION_DENIED
+	details = "PrivilegeCreateCollection: permission deny to demo_writer in the `default` database"
+	debug_error_string = "PERMISSION_DENIED:PrivilegeCreateCollection: permission deny to demo_writer in the `default` database"
+>
+ (decorators.py:472)

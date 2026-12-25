@@ -1,0 +1,183 @@
+{
+  "database": "demo_blog",
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "auto_id": {
+      "insert": {
+        "cost": 0,
+        "ids": [
+          471307337646428332,
+          471307337646428333
+        ],
+        "insert_count": 2
+      },
+      "query": [
+        {
+          "id": 471307337646428332
+        },
+        {
+          "id": 471307337646428333
+        }
+      ]
+    },
+    "dynamic_vs_explicit": {
+      "dynamic_insert_count": 1,
+      "dynamic_query": [
+        {
+          "color": "red",
+          "extra_int": 42,
+          "id": 1
+        }
+      ],
+      "dynamic_query_meta_only": [
+        {
+          "color": "red",
+          "extra_int": 42,
+          "id": 1
+        }
+      ],
+      "explicit_undeclared_key": {
+        "error": "DataNotMatchException: <DataNotMatchException: (code=1, message=Attempt to insert an unexpected field `color` to collection without enabling dynamic field)>",
+        "status": "rejected"
+      }
+    },
+    "filters": {
+      "\"b\" in tags": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: \"b\" in tags: 'term' can only be used on non-const expression, but got: \"b\": invalid parameter: invalid parameter)>",
+        "status": "error"
+      },
+      "ST_Equals(geo, \"POINT (1 2)\")": {
+        "error": "MilvusException: <MilvusException: (code=2000, message=failed to query: fail to Query on QueryNode 4: worker(4) query failed: Create retrieve plan by expr failed:  => function st_equals(geometry, varChar) not found. at ../internal/core/src/query/PlanProto.cpp:1513\n: segcore error[segcoreCode=2028])>",
+        "status": "error"
+      },
+      "array_contains(nums, 5)": {
+        "ids": [
+          2
+        ],
+        "status": "ok"
+      },
+      "array_contains(tags, \"b\")": {
+        "ids": [
+          1
+        ],
+        "status": "ok"
+      },
+      "attrs[\"color\"] == \"red\"": {
+        "ids": [
+          1
+        ],
+        "status": "ok"
+      },
+      "attrs[\"size\"] > 5": {
+        "ids": [
+          2
+        ],
+        "status": "ok"
+      },
+      "flag == true": {
+        "ids": [
+          1,
+          2
+        ],
+        "status": "ok"
+      },
+      "geo == \"POINT (1 2)\"": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: geo == \"POINT (1 2)\": comparisons between Geometry and VarChar are not supported: query plan failed: invalid parameter)>",
+        "status": "error"
+      },
+      "nums[0] == 1": {
+        "ids": [
+          1
+        ],
+        "status": "ok"
+      },
+      "tags[0] == \"a\"": {
+        "ids": [
+          1
+        ],
+        "status": "ok"
+      },
+      "ts == \"2026-12-23T10:00:00Z\"": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: ts == \"2026-12-23T10:00:00Z\": comparisons between Timestamptz and VarChar are not supported: query plan failed: invalid parameter)>",
+        "status": "error"
+      },
+      "ts == 1766484000000": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: ts == 1766484000000: comparisons between Timestamptz and Int64 are not supported: query plan failed: invalid parameter)>",
+        "status": "error"
+      }
+    },
+    "multi_types": {
+      "fields": [
+        "id:INT64(pk)",
+        "vec:FLOAT_VECTOR(8)",
+        "title:VARCHAR(64,nullable,default='untitled')",
+        "flag:BOOL(default=True)",
+        "score:FLOAT(nullable)",
+        "attrs:JSON",
+        "tags:ARRAY(VARCHAR,max_capacity=10,max_length=32)",
+        "nums:ARRAY(INT64,max_capacity=10)",
+        "geo:GEOMETRY",
+        "sparse:SPARSE_FLOAT_VECTOR",
+        "ts:TIMESTAMPTZ"
+      ],
+      "insert_count": 2,
+      "query_all": [
+        {
+          "attrs": {
+            "color": "red",
+            "size": 3
+          },
+          "flag": true,
+          "geo": "POINT (1 2)",
+          "id": 1,
+          "nums": [
+            1,
+            2,
+            3
+          ],
+          "score": 1.5,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "title": "untitled",
+          "ts": "2026-12-23T10:00:00Z"
+        },
+        {
+          "attrs": {
+            "color": "blue",
+            "size": 7
+          },
+          "flag": true,
+          "geo": "POINT (3 4)",
+          "id": 2,
+          "nums": [
+            4,
+            5
+          ],
+          "score": null,
+          "tags": [
+            "c"
+          ],
+          "title": "untitled",
+          "ts": "2026-12-24T10:00:00Z"
+        }
+      ]
+    },
+    "negative_probes": {
+      "array_without_max_length": {
+        "error": "MilvusException: <MilvusException: (code=1101, message=type param(max_length) should be specified for the field(tags) of collection demo_04_array_nomax: missing parameter)>",
+        "status": "error"
+      },
+      "sparse_without_index": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=there is no vector index on field: [sparse], please create index firstly: invalid parameter)>",
+        "status": "error"
+      }
+    },
+    "text_boundary": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>",
+      "status": "requires_storage_v3"
+    }
+  }
+}

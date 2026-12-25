@@ -1,0 +1,266 @@
+{
+  "status": "done",
+  "steps": {
+    "emb_list": {
+      "add_struct_field": {
+        "result": null,
+        "status": "ok"
+      },
+      "create_vector_index": {
+        "result": [
+          null,
+          null
+        ],
+        "status": "ok"
+      },
+      "describe_fields": [
+        [
+          "id",
+          "None"
+        ],
+        [
+          "vec",
+          "None"
+        ],
+        [
+          "emb_list",
+          "201"
+        ]
+      ],
+      "insert_after_index": {
+        "result": {
+          "cost": 0,
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "insert_count": 10
+        },
+        "status": "ok"
+      },
+      "insert_before_vector_index": {
+        "result": {
+          "cost": 0,
+          "ids": [
+            0
+          ],
+          "insert_count": 1
+        },
+        "status": "ok"
+      },
+      "load_without_vector_index": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=there is no vector index on field: [emb_list[emb]], please create index firstly: invalid parameter)>",
+        "status": "error"
+      },
+      "placeholder_types": [
+        "EmbListBFloat16Vector",
+        "EmbListBinaryVector",
+        "EmbListFloat16Vector",
+        "EmbListFloatVector",
+        "EmbListInt8Vector",
+        "EmbListSparseFloatVector"
+      ],
+      "readback_id2_count": 3,
+      "search_emb_list": {
+        "result": [
+          [
+            3,
+            0,
+            0.9431
+          ],
+          [
+            2,
+            2,
+            0.9231
+          ],
+          [
+            2,
+            1,
+            0.9231
+          ],
+          [
+            2,
+            0,
+            0.9231
+          ],
+          [
+            4,
+            0,
+            0.8994
+          ]
+        ],
+        "status": "ok"
+      }
+    },
+    "faiss_passthrough": {
+      "create_index": {
+        "error": "MilvusException: <MilvusException: (code=1100, message=invalid parameter[expected=valid index][actual=invalid index type: FAISS_PASSTHROUGH])>",
+        "status": "error"
+      },
+      "index_type_constants": []
+    },
+    "function_chain": {
+      "base_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "base_scores": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "create_collection_without_output_field": {
+        "error": "MilvusException: <MilvusException: (code=1101, message=function output field names cannot be empty, function: score_rerank: missing parameter)>",
+        "status": "error"
+      },
+      "rerank_function_missing_output": {
+        "result": {
+          "description": "",
+          "input_field_names": [
+            "score"
+          ],
+          "name": "score_rerank",
+          "output_field_names": [],
+          "params": {
+            "reranker": "function"
+          },
+          "type": 3
+        },
+        "status": "ok"
+      },
+      "stages": {
+        "3": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to search: fail to search on QueryNode 4: worker(4) query failed: querynode function chain[0]: op[0] type \"sort\" is not supported by L0 rerank function chain: invalid parameter)>",
+          "status": "error"
+        },
+        "4": {
+          "result": {
+            "ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "scores": [
+              0.0,
+              1.0,
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "status": "ok"
+        },
+        "5": {
+          "result": {
+            "ids": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "scores": [
+              4.0,
+              3.0,
+              2.0,
+              1.0,
+              0.0
+            ]
+          },
+          "status": "ok"
+        },
+        "6": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=function chain[0] stage FunctionChainStagePostProcess is not supported in search request: invalid parameter)>",
+          "status": "error"
+        }
+      }
+    },
+    "struct_array": {
+      "add_field": {
+        "result": null,
+        "status": "ok"
+      },
+      "describe_fields": [
+        [
+          "id",
+          "None"
+        ],
+        [
+          "vec",
+          "None"
+        ],
+        [
+          "attrs",
+          "201"
+        ]
+      ],
+      "insert": {
+        "result": {
+          "cost": 0,
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "insert_count": 10
+        },
+        "status": "ok"
+      },
+      "readback": [
+        {
+          "attrs": [
+            {
+              "k": "color",
+              "v": 0
+            },
+            {
+              "k": "size",
+              "v": 100
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "sub_field_filters": {
+        "array_contains(attrs, {\"k\":\"color\",\"v\":0})": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: array_contains(attrs, {\"k\":\"color\",\"v\":0}): line 1:23 mismatched input '\"k\"' expecting {TEXTMATCHFUZZY, MATCH_ALL, MATCH_ANY, MATCH_LEAST, MATCH_MOST, MATCH_EXACT, INTERVAL, ISO, MINIMUM_SHOULD_MATCH, THRESHOLD, ElementFilter, STEuqals, STTouches, STOverlaps, STCrosses, STContains, STIntersects, STWithin, STDWithin, STIsValid, Identifier}: query plan failed: invalid parameter)>",
+          "status": "error"
+        },
+        "attrs[0].k == \"color\"": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: attrs[0].k == \"color\": line 1:8 token recognition error at: '.k': query plan failed: invalid parameter)>",
+          "status": "error"
+        },
+        "attrs[0].v > 3": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: attrs[0].v > 3: line 1:8 token recognition error at: '.v': query plan failed: invalid parameter)>",
+          "status": "error"
+        },
+        "attrs[0][\"k\"] == \"color\"": {
+          "error": "MilvusException: <MilvusException: (code=1100, message=failed to create query plan: cannot parse expression: attrs[0][\"k\"] == \"color\": field attrs not exist: invalid parameter: invalid parameter)>",
+          "status": "error"
+        }
+      }
+    }
+  }
+}

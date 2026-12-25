@@ -1,0 +1,1 @@
+/probe-v304-standalone image=milvusdb/milvus:v3.0.4 status=running health=healthy

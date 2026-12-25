@@ -1,0 +1,126 @@
+{
+  "article": 20,
+  "comparison": {
+    "after_top3": [
+      {
+        "distance": 0.943119,
+        "entity": {
+          "distance": 0.9431191086769104,
+          "entity": {
+            "category": "cat-1",
+            "score": 0.10000000149011612
+          },
+          "id": 1
+        },
+        "id": 1
+      },
+      {
+        "distance": 0.943119,
+        "entity": {
+          "distance": 0.9431191086769104,
+          "entity": {
+            "category": "cat-0",
+            "score": 1.2000000476837158
+          },
+          "id": 12
+        },
+        "id": 12
+      },
+      {
+        "distance": 0.9231,
+        "entity": {
+          "distance": 0.9230995178222656,
+          "entity": {
+            "category": "cat-0",
+            "score": 0.800000011920929
+          },
+          "id": 8
+        },
+        "id": 8
+      }
+    ],
+    "before_top3": [
+      {
+        "distance": 0.943119,
+        "entity": {
+          "distance": 0.9431191086769104,
+          "entity": {
+            "category": "cat-1",
+            "score": 0.10000000149011612
+          },
+          "id": 1
+        },
+        "id": 1
+      },
+      {
+        "distance": 0.943119,
+        "entity": {
+          "distance": 0.9431191086769104,
+          "entity": {
+            "category": "cat-0",
+            "score": 1.2000000476837158
+          },
+          "id": 12
+        },
+        "id": 12
+      },
+      {
+        "distance": 0.923099,
+        "entity": {
+          "distance": 0.9230994582176208,
+          "entity": {
+            "category": "cat-0",
+            "score": 0.800000011920929
+          },
+          "id": 8
+        },
+        "id": 8
+      }
+    ],
+    "count_star_equal": true,
+    "field_names_after": [
+      "id",
+      "vec",
+      "category",
+      "score"
+    ],
+    "field_names_before": [
+      "id",
+      "vec",
+      "category",
+      "score"
+    ],
+    "ids_equal": true,
+    "image": {
+      "after": "milvusdb/milvus:v3.0.7",
+      "before": "milvusdb/milvus:v2.6.17"
+    },
+    "server_version": {
+      "after": "3.0.7",
+      "before": "2.6.17"
+    },
+    "top3_distance_max_abs_diff": 5.960464477539063e-08,
+    "top3_distances_equal": false,
+    "top3_distances_equal_tol_1e5": true,
+    "top3_ids_equal": true
+  },
+  "config_after": "{\"configs\":[{\"key\":\"common.storage.useLoonFFI\",\"value\":\"false\",\"source\":\"FileSource\"},{\"key\":\"common.security.authorizationEnabled\",\"value\":\"false\",\"source\":\"FileSource\"}]}",
+  "drill_combination": "2.6.17 -> 3.0.7",
+  "instance_tag": "upgrade26",
+  "official_verified_combination": "2.6.20 -> 3.0.7 (docs, 2026-12-24)",
+  "snapshot_probe": {
+    "attempt": "create_snapshot on upgraded collection",
+    "cleanup": "dropped",
+    "response": "None",
+    "result": "ok"
+  },
+  "storage_v3_probe": {
+    "attempt": "create TEXT field without Storage V3",
+    "error": "<MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>",
+    "result": "rejected"
+  },
+  "volumes": {
+    "after": "272M\t/opt/tmp/milvus-probe/upgrade26/volumes",
+    "before": "272M\t/opt/tmp/milvus-probe/upgrade26/volumes"
+  }
+}

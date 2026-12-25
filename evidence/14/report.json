@@ -1,0 +1,138 @@
+{
+  "collection": "demo_14_text_lob",
+  "database": "(default)",
+  "lengths": [
+    100,
+    1000,
+    60000,
+    65000,
+    70000
+  ],
+  "pymilvus_version": "3.0.5",
+  "python_version": "3.13.18",
+  "repeats": 10,
+  "server_version": "3.0.7",
+  "status": "done",
+  "steps": {
+    "fulltext": {
+      "query": "milvus storage",
+      "top3": [
+        {
+          "distance": 2.261763,
+          "id": 0,
+          "title": "milvus storage snapshot"
+        },
+        {
+          "distance": 0.875469,
+          "id": 3,
+          "title": "storage v3 manifest"
+        }
+      ]
+    },
+    "hybrid": {
+      "ranker": "RRFRanker(k=60)",
+      "top3": [
+        {
+          "id": 0,
+          "title": "milvus storage snapshot"
+        },
+        {
+          "id": 1,
+          "title": "hybrid retrieval graph"
+        },
+        {
+          "id": 3,
+          "title": "storage v3 manifest"
+        }
+      ]
+    },
+    "insert": {
+      "flush_ms": 1512.31,
+      "insert_ms": 7.98,
+      "lengths": [
+        100,
+        1000,
+        60000,
+        65000,
+        70000
+      ]
+    },
+    "text_roundtrip": {
+      "100": {
+        "ends_with": "e benchmark [END-00]",
+        "exact_equal": true,
+        "expected_chars": 100,
+        "query_ms": 3.81,
+        "returned_chars": 100,
+        "starts_with": "[BEGIN-00]Milvus 3.0"
+      },
+      "1000": {
+        "ends_with": "lvus 3.0 TEX[END-01]",
+        "exact_equal": true,
+        "expected_chars": 1000,
+        "query_ms": 2.88,
+        "returned_chars": 1000,
+        "starts_with": "[BEGIN-01]Milvus 3.0"
+      },
+      "60000": {
+        "ends_with": ". Milvus 3.0[END-02]",
+        "exact_equal": true,
+        "expected_chars": 60000,
+        "query_ms": 2.99,
+        "returned_chars": 60000,
+        "starts_with": "[BEGIN-02]Milvus 3.0"
+      },
+      "65000": {
+        "ends_with": "e benchmark [END-03]",
+        "exact_equal": true,
+        "expected_chars": 65000,
+        "query_ms": 3.0,
+        "returned_chars": 65000,
+        "starts_with": "[BEGIN-03]Milvus 3.0"
+      },
+      "70000": {
+        "ends_with": " TEXT LOB st[END-04]",
+        "exact_equal": true,
+        "expected_chars": 70000,
+        "query_ms": 3.15,
+        "returned_chars": 70000,
+        "starts_with": "[BEGIN-04]Milvus 3.0"
+      }
+    },
+    "text_scalar_index": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=TEXT field does not support user-created scalar index: invalid parameter)>",
+      "status": "rejected"
+    },
+    "two_stage_vs_single": {
+      "single_query_p50_ms": 4.56,
+      "single_query_p99_ms": 4.92,
+      "single_series": [
+        4.49,
+        4.58,
+        4.92,
+        4.54,
+        5.42,
+        4.07,
+        4.4,
+        4.43,
+        4.77,
+        4.9
+      ],
+      "two_stage_p50_ms": 6.37,
+      "two_stage_p99_ms": 6.58,
+      "two_stage_series": [
+        6.49,
+        6.25,
+        6.03,
+        8.73,
+        5.75,
+        5.58,
+        6.58,
+        6.52,
+        6.52,
+        6.18
+      ]
+    }
+  },
+  "uri": "http://127.0.0.1:29530"
+}

@@ -1,0 +1,47 @@
+{
+  "after": {
+    "healthz": "OK",
+    "normal_collection": {
+      "status": "ok",
+      "top1_id": 1
+    },
+    "rss": {
+      "metric": "process_resident_memory_bytes",
+      "value": 458129408
+    },
+    "text_collection": {
+      "readback": [
+        {
+          "body": "hello storage v3",
+          "id": 1
+        }
+      ],
+      "status": "ok"
+    },
+    "user_yaml": "common:\n  storage:\n    useLoonFFI: true"
+  },
+  "before": {
+    "healthz": "OK",
+    "normal_collection": {
+      "status": "ok",
+      "top1_id": 1
+    },
+    "rss": {
+      "metric": "process_resident_memory_bytes",
+      "value": 463282176
+    },
+    "text_collection": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>",
+      "status": "error"
+    },
+    "user_yaml": ""
+  },
+  "main_config_total_lines": 1855,
+  "main_env_names": [
+    "ETCD_ENDPOINTS",
+    "MINIO_ADDRESS",
+    "MINIO_REGION"
+  ],
+  "mode": "merge",
+  "status": "done"
+}

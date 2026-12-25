@@ -1,0 +1,18 @@
+{
+  "cases": {
+    "bm25_input_without_analyzer": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=BM25 function input field must set enable_analyzer to true: invalid parameter)>",
+      "status": "error"
+    },
+    "multi_vector_without_anns_field": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=multiple anns_fields exist, please specify a anns_field in search_params: invalid parameter)>",
+      "status": "error"
+    },
+    "sparse_index_metric_not_bm25": {
+      "error": "MilvusException: <MilvusException: (code=1100, message=index metric type of BM25 function output field must be BM25, got IP: invalid parameter)>",
+      "status": "error"
+    }
+  },
+  "server_version": "3.0.7",
+  "status": "done"
+}

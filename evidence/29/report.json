@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "restored_collection_visible": true,
+    "restored_count": 30,
+    "restored_ids_complete": true,
+    "search_top3_after": [
+      {
+        "distance": 0.0,
+        "id": 5,
+        "title": "demo-doc-0005"
+      },
+      {
+        "distance": 0.17422,
+        "id": 12,
+        "title": "demo-doc-0012"
+      },
+      {
+        "distance": 0.204078,
+        "id": 6,
+        "title": "demo-doc-0006"
+      }
+    ],
+    "search_top3_before": [
+      {
+        "distance": 0.0,
+        "id": 5,
+        "title": "demo-doc-0005"
+      },
+      {
+        "distance": 0.17422,
+        "id": 12,
+        "title": "demo-doc-0012"
+      },
+      {
+        "distance": 0.204078,
+        "id": 6,
+        "title": "demo-doc-0006"
+      }
+    ],
+    "setup_ms": 2694.0,
+    "source_count": 30,
+    "top3_ids_equal": true,
+    "top3_titles_equal": true
+  },
+  "cleanup": {
+    "collections_left": []
+  },
+  "steps": {
+    "check": {
+      "elapsed_ms": 86.96,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "[2026/12/25 09:09:50.266 +08:00] [INFO] [storage/verify_task.go:86] [\"verify prefix success\"] [prefix=backup-l6/milvus_backup_check_dst_7d4ea6e7-5ce2-4f9a-bf4f-2aea5a0d697e] [verified_num=1]\n[2026/12/25 09:09:50.266 +08:00] [INFO] [app/check.go:203] [\"verify copy to backup storage success\"]\n[2026/12/25 09:09:50.266 +08:00] [INFO] [app/check.go:188] [\"delete dest file\"] [key=backup-l6/milvus_backup_check_dst_7d4ea6e7-5ce2-4f9a-bf4f-2aea5a0d697e]\n[2026/12/25 09:09:50.268 +08:00] [INFO] [app/check.go:161] [\"delete src file\"] [key=files/milvus_backup_check_src_351a3330-0437-427d-8932-051b481f6449]\n\nMilvus version: 3.0.7\n\nSuccess!"
+    },
+    "create": {
+      "elapsed_ms": 3134.07,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "[2026/12/25 09:09:53.450 +08:00] [INFO] [backup/task.go:613] [\"skip backup rpc channel pos, replicate message not supported in this version\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\n[2026/12/25 09:09:53.450 +08:00] [INFO] [backup/task.go:627] [\"skip backup index extra info\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\n[2026/12/25 09:09:53.450 +08:00] [INFO] [backup/task.go:670] [\"skip backup collection dynamic field, etcd client is not initialized\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\n[2026/12/25 09:09:53.450 +08:00] [INFO] [backup/task.go:685] [\"start write meta\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\n[2026/12/25 09:09:53.464 +08:00] [INFO] [backup/task.go:718] [\"finish write meta\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\n[2026/12/25 09:09:53.464 +08:00] [INFO] [backup/task.go:318] [\"backup successfully\"] [task_id=756a3844-5092-4134-bf04-ec8623c26690]\ncreate backup success\nduration:3.10 s"
+    },
+    "delete_previous": {
+      "elapsed_ms": 59.84,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "[2026/12/25 09:09:50.312 +08:00] [INFO] [storage/factory.go:106] [\"create backup storage client\"] [endpoint=127.0.0.1:29000] [bucket=a-bucket]\n[2026/12/25 09:09:50.320 +08:00] [INFO] [app/delete.go:50] [\"start delete backup\"] [backup_dir=backup-l6/demo29/]\n[2026/12/25 09:09:50.330 +08:00] [INFO] [app/delete.go:55] [\"delete backup done\"] [backup_dir=backup-l6/demo29/] [cost=9.73452ms]\ndelete backup done"
+    },
+    "ensure_bucket": {
+      "elapsed_ms": 296.98,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "Bucket created successfully `local/a-bucket`."
+    },
+    "get": {
+      "elapsed_ms": 54.41,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "        {\n            \"db_name\": \"default\",\n            \"db_id\": 1\n        }\n    ],\n    \"meta_size\": 3535,\n    \"format\": \"snapshot\"\n}"
+    },
+    "restore": {
+      "elapsed_ms": 6166.81,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "ase\"] [backup_name=demo29] [task_id=11a80273-60d7-4835-9c7e-1d77d725f385]\n[2026/12/25 09:09:53.598 +08:00] [INFO] [restore/task.go:662] [\"start restore collection\"] [backup_name=demo29] [task_id=11a80273-60d7-4835-9c7e-1d77d725f385]\n[2026/12/25 09:09:53.598 +08:00] [INFO] [restore/coll_snapshot_task.go:115] [\"start restore collection from snapshot\"] [restore_task_id=11a80273-60d7-4835-9c7e-1d77d725f385] [backup_coll=default.demo_29_src] [target_coll=default.demo_29_src_recover]\n[2026/12/25 09:09:53.681 +08:00] [INFO] [restore/coll_snapshot_task.go:149] [\"snapshot restore job accepted\"] [restore_task_id=11a80273-60d7-4835-9c7e-1d77d725f385] [backup_coll=default.demo_29_src] [target_coll=default.demo_29_src_recover] [job_id=471377069677348287] [metadata_uri=s3://a-bucket/backup-l6/demo29/bundle/exports/ab47da40-b2b7-4a2d-a0b5-59ec08ca35e4/snapshots/471377069677288188/metadata/471377069677348253.json]\n[2026/12/25 09:09:59.686 +08:00] [INFO] [restore/coll_snapshot_task.go:108] [\"restore collection from snapshot success\"] [restore_task_id=11a80273-60d7-4835-9c7e-1d77d725f385] [backup_coll=default.demo_29_src] [target_coll=default.demo_29_src_recover]\n[2026/12/25 09:09:59.686 +08:00] [INFO] [restore/task.go:680] [\"finish restore all collections\"] [backup_name=demo29] [task_id=11a80273-60d7-4835-9c7e-1d77d725f385]\n[2026/12/25 09:09:59.686 +08:00] [INFO] [restore/task.go:531] [\"restore task finished\"] [backup_name=demo29] [task_id=11a80273-60d7-4835-9c7e-1d77d725f385]\nduration:6.12 s"
+    },
+    "version": {
+      "elapsed_ms": 41.27,
+      "rc": 0,
+      "stderr_tail": "0.6.0 (Built on 2026-09-16T11:36:30Z from Git SHA 6e52dffb9fa744a1b159d8614f5f7368d604d1c6 by go1.26.8)\nconfig: backup.yaml",
+      "stdout_tail": "  server      start the milvus-backup REST API server\n\nFlags:\n      --config string   config YAML file of milvus (default \"backup.yaml\")\n  -h, --help            help for milvus-backup\n      --set strings     Override yaml values using a capitalized snake case format (--set MILVUS_USER=Marco)\n\nUse \"milvus-backup [command] --help\" for more information about a command."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+total 88
+drwxr-xr-x  11 root root 4096 Dec 22 07:13 .
+drwxr-xr-x. 17 root root 4096 Dec 23 06:29 ..
+-rw-r--r--   1 root root 8847 Oct 27 08:11 README.md
+drwxr-xr-x   3 root root 4096 Oct 27 19:37 attu
+drwxr-xr-x   3 root root 4096 Dec 22 07:13 backups
+-rw-r--r--   1 root root  774 Oct 27 21:50 docker-compose.yml
+-rw-r--r--   1 root root  628 Oct 27 07:46 docker-compose.yml.bak.20261027150235
+-rw-r--r--   1 root root  685 Oct 27 15:02 docker-compose.yml.bak.20261027185513
+-rw-r--r--   1 root root  740 Oct 27 21:50 docker-compose.yml.bak.20261027215041
+drwxr-xr-x   2 root root 4096 Oct 27 08:10 downloads
+drwxr-xr-x   2 root root 4096 Oct 27 07:20 logs
+drwxr-xr-x   3 root root 4096 Dec 22 07:13 milvus
+drwxr-xr-x   7 root root 4096 Oct 27 15:56 neo4j
+drwxr-xr-x   5 root root 4096 Oct 27 09:55 postgres
+drwxr-xr-x   3 root root 4096 Oct 27 21:53 redis
+drwxr-xr-x   2 root root 4096 Oct 27 07:46 scripts

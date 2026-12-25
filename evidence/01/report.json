@@ -1,0 +1,300 @@
+{
+  "article_evidence_matrix": [
+    {
+      "article": "01",
+      "evidence": "evidence/01/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "新特性全景与 H1 版本对照"
+    },
+    {
+      "article": "02",
+      "evidence": "evidence/02/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "环境与连接排障"
+    },
+    {
+      "article": "03",
+      "evidence": "evidence/03/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "最小闭环"
+    },
+    {
+      "article": "04",
+      "evidence": "evidence/04/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "字段类型与动态 Schema"
+    },
+    {
+      "article": "05",
+      "evidence": "evidence/05/results.json",
+      "exists": true,
+      "status": "done",
+      "topic": "索引选型 benchmark"
+    },
+    {
+      "article": "06",
+      "evidence": "evidence/06/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "过滤与混合检索"
+    },
+    {
+      "article": "07",
+      "evidence": "evidence/07/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "架构全景与组件标识"
+    },
+    {
+      "article": "08",
+      "evidence": "evidence/08/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "写入链路与一致性"
+    },
+    {
+      "article": "09",
+      "evidence": "evidence/09/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "参数调优与配置覆盖"
+    },
+    {
+      "article": "10",
+      "evidence": "evidence/10/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "删除、Compaction 与 Time Travel"
+    },
+    {
+      "article": "11",
+      "evidence": "evidence/11/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "External Collection"
+    },
+    {
+      "article": "12",
+      "evidence": "evidence/12/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "Storage V3 与 Snapshot"
+    },
+    {
+      "article": "13",
+      "evidence": "evidence/13/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "Flexible Schema"
+    },
+    {
+      "article": "14",
+      "evidence": "evidence/14/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "TEXT 与 LOB"
+    },
+    {
+      "article": "15",
+      "evidence": "evidence/15/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "ORDER BY 与聚合分面"
+    },
+    {
+      "article": "16",
+      "evidence": "evidence/16/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "检索增强"
+    },
+    {
+      "article": "17",
+      "evidence": "evidence/17/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "GraphRAG 双写"
+    },
+    {
+      "article": "18",
+      "evidence": "evidence/18/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "多模态 RAG"
+    },
+    {
+      "article": "19",
+      "evidence": "evidence/19/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "RAGAS 四指标评估"
+    },
+    {
+      "article": "20",
+      "evidence": "evidence/20/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "2.6→3.0 升级演练"
+    },
+    {
+      "article": "21",
+      "evidence": "evidence/21/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "生产化清单"
+    },
+    {
+      "article": "22",
+      "evidence": "evidence/22/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "案例模式提炼与三项实测"
+    },
+    {
+      "article": "23",
+      "evidence": "evidence/23/verify.json",
+      "exists": true,
+      "status": "ok",
+      "topic": "全系列总表与哈希校验"
+    },
+    {
+      "article": "24",
+      "evidence": "evidence/24/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "Milvus Lite 本地原型"
+    },
+    {
+      "article": "25",
+      "evidence": "evidence/25/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "RESTful API"
+    },
+    {
+      "article": "26",
+      "evidence": "evidence/26/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "Embedding 选型"
+    },
+    {
+      "article": "27",
+      "evidence": "evidence/27/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "排查手册"
+    },
+    {
+      "article": "28",
+      "evidence": "evidence/28/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "LangChain 集成"
+    },
+    {
+      "article": "29",
+      "evidence": "evidence/29/report.json",
+      "exists": true,
+      "status": "done",
+      "topic": "备份恢复与迁移"
+    }
+  ],
+  "h1_version_compare": {
+    "databases_v304": [
+      "default"
+    ],
+    "databases_v307": [
+      "default",
+      "demo_blog"
+    ],
+    "same_basic_crud_top3": true,
+    "same_pymilvus": true,
+    "same_text_field_error": true,
+    "server_versions": [
+      "3.0.4",
+      "3.0.7"
+    ],
+    "sources": [
+      "evidence/00-env/version-compare/v3.0.4.stdout.json",
+      "evidence/00-env/version-compare/v3.0.7.stdout.json",
+      "evidence/00-env/version-compare/v3.0.4.meta.txt",
+      "evidence/00-env/version-compare/v3.0.7.meta.txt"
+    ]
+  },
+  "s1_probe_conclusions": [
+    "evidence/s1-probes/backup-restore/backup-restore.md",
+    "evidence/s1-probes/external-collection/external-collection.md",
+    "evidence/s1-probes/features-advanced/features-advanced.md",
+    "evidence/s1-probes/features/features.md",
+    "evidence/s1-probes/neo4j/neo4j.md",
+    "evidence/s1-probes/production/production-probe.md",
+    "evidence/s1-probes/snapshot/snapshot.md",
+    "evidence/s1-probes/storage-v3/storage-v3.md"
+  ],
+  "status": "done",
+  "title": "Milvus 3.0 全景与版本对照（01–29 全系列证据索引）",
+  "versions": {
+    "v3.0.4": {
+      "basic_crud_status": "ok",
+      "basic_crud_top3": [
+        {
+          "distance": 1.0,
+          "id": 0,
+          "label": "doc-000"
+        },
+        {
+          "distance": 0.796564,
+          "id": 81,
+          "label": "doc-081"
+        },
+        {
+          "distance": 0.795927,
+          "id": 98,
+          "label": "doc-098"
+        }
+      ],
+      "database": "(default)",
+      "databases": [
+        "default"
+      ],
+      "pymilvus_version": "3.0.5",
+      "python_version": "3.13.18",
+      "server_version": "3.0.4",
+      "text_field_error": "<MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>"
+    },
+    "v3.0.7": {
+      "basic_crud_status": "ok",
+      "basic_crud_top3": [
+        {
+          "distance": 1.0,
+          "id": 0,
+          "label": "doc-000"
+        },
+        {
+          "distance": 0.796564,
+          "id": 81,
+          "label": "doc-081"
+        },
+        {
+          "distance": 0.795927,
+          "id": 98,
+          "label": "doc-098"
+        }
+      ],
+      "database": "demo_blog",
+      "databases": [
+        "default",
+        "demo_blog"
+      ],
+      "pymilvus_version": "3.0.5",
+      "python_version": "3.13.18",
+      "server_version": "3.0.7",
+      "text_field_error": "<MilvusException: (code=1100, message=TEXT field requires StorageV3; enable common.storage.useLoonFFI: invalid parameter: invalid parameter)>"
+    }
+  }
+}

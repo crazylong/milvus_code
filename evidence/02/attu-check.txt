@@ -1,0 +1,4 @@
+GET http://127.0.0.1:3034/
+HTTP/1.1 401
+content-type: application/json
+{"error":"Authentication required"}

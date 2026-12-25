@@ -1,0 +1,90 @@
+{
+  "cleanup": {
+    "collections_left": []
+  },
+  "latency": {
+    "FLAT": {
+      "p50_ms": 6.76,
+      "p95_ms": 7.64,
+      "queries": 30
+    },
+    "HNSW_ef_10": {
+      "p50_ms": 6.39,
+      "p95_ms": 8.36
+    },
+    "HNSW_ef_128": {
+      "p50_ms": 8.31,
+      "p95_ms": 12.06
+    },
+    "HNSW_ef_32": {
+      "p50_ms": 6.42,
+      "p95_ms": 7.66
+    },
+    "IVF_FLAT_nprobe_1": {
+      "p50_ms": 6.76,
+      "p95_ms": 7.51
+    },
+    "IVF_FLAT_nprobe_16": {
+      "p50_ms": 8.81,
+      "p95_ms": 11.35
+    },
+    "IVF_FLAT_nprobe_4": {
+      "p50_ms": 6.53,
+      "p95_ms": 7.82
+    }
+  },
+  "memory": {
+    "delta_mb": 54.11,
+    "dim": 128,
+    "note": "single observation on a shared instance; RSS fluctuates, treat as coarse signal",
+    "rows": 20000,
+    "rss_after_drop_mb": 1123.11,
+    "rss_after_insert_mb": 1121.24,
+    "rss_before_mb": 1067.13
+  },
+  "recall": {
+    "baseline": "FLAT exact top10",
+    "hnsw": {
+      "ef_10": 1.0,
+      "ef_128": 1.0,
+      "ef_32": 1.0
+    },
+    "ivf_flat": {
+      "nprobe_1": 1.0,
+      "nprobe_16": 1.0,
+      "nprobe_4": 1.0
+    },
+    "partition_scope": {
+      "collection": "demo_27_part",
+      "fix": "omit wrong partition_names or query all partitions",
+      "p_other_rows": 3200,
+      "p_storage_rows": 800,
+      "recall_full": 1.0,
+      "recall_partition_scoped": 0.2033
+    }
+  },
+  "setup": {
+    "dim": 64,
+    "metric": "L2",
+    "queries": 30,
+    "query_seed": 20261230,
+    "rows": 4000,
+    "seed": 20261223,
+    "topk": 10
+  },
+  "visibility": {
+    "count_after_flush": 98,
+    "count_before_delete": 100,
+    "count_immediate": 100,
+    "search_after_release": {
+      "error": "MilvusException: <MilvusException: (code=101, message=failed to search: collection not loaded[collection=471307337647263587])>",
+      "status": "error"
+    },
+    "search_after_reload": {
+      "result": [
+        9
+      ],
+      "status": "ok"
+    }
+  }
+}

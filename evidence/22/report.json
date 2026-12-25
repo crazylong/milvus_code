@@ -1,0 +1,89 @@
+{
+  "article": 22,
+  "instance_tag": "cfg",
+  "server_version": "3.0.7",
+  "source_note": "来源：公开分享资料（数据截至 2024–2025），非本系列实测；实验数据全自造",
+  "steps": {
+    "pattern_a": {
+      "bm25_top5_ids": [
+        0,
+        3,
+        7
+      ],
+      "bm25_top5_titles": [
+        "BM25 稀疏向量与关键词精确匹配",
+        "BM25 混合检索与 RRF 融合",
+        "BM25 稀疏索引与 TEXT_MATCH 过滤"
+      ],
+      "bm25_with_text_match_ids": [
+        0,
+        3,
+        7
+      ],
+      "description": "TEXT_MATCH 精确过滤 + BM25 稀疏排序",
+      "text_match_ids": [
+        0,
+        3,
+        7
+      ],
+      "text_match_titles": [
+        "BM25 稀疏向量与关键词精确匹配",
+        "BM25 混合检索与 RRF 融合",
+        "BM25 稀疏索引与 TEXT_MATCH 过滤"
+      ]
+    },
+    "pattern_b": {
+      "all_hits_authorized": true,
+      "compound_all_authorized": true,
+      "compound_filter_ids": [
+        1,
+        0,
+        2
+      ],
+      "description": "权限过滤前置 ANN（filtered search）",
+      "tenant_filter_top5": [
+        [
+          1,
+          "t_alpha"
+        ],
+        [
+          9,
+          "t_alpha"
+        ],
+        [
+          0,
+          "t_alpha"
+        ],
+        [
+          2,
+          "t_alpha"
+        ]
+      ],
+      "unfiltered_top5_tenants": [
+        "t_alpha",
+        "t_gamma",
+        "t_gamma",
+        "t_beta",
+        "t_alpha"
+      ]
+    },
+    "pattern_c": {
+      "agg_buckets": [
+        "AggregationBucket(key=[{'field_name': 'tenant', 'field_id': 103, 'value': 't_alpha'}], count=1, metrics={'cnt': 1}, hits=0, sub_groups=0)",
+        "AggregationBucket(key=[{'field_name': 'tenant', 'field_id': 103, 'value': 't_gamma'}], count=1, metrics={'cnt': 1}, hits=0, sub_groups=0)",
+        "AggregationBucket(key=[{'field_name': 'tenant', 'field_id': 103, 'value': 't_beta'}], count=1, metrics={'cnt': 1}, hits=0, sub_groups=0)"
+      ],
+      "description": "group_by_field 聚合去重 + SearchAggregation 分面",
+      "distinct_docs": 5,
+      "group_by_field": "doc",
+      "grouped_docs": [
+        "d2",
+        "d4",
+        "d5",
+        "d3",
+        "d1"
+      ],
+      "grouped_hit_count": 5
+    }
+  }
+}

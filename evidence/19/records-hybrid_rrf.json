@@ -1,0 +1,382 @@
+[
+  {
+    "qid": "Q01",
+    "reference": "FLAT 约 102.49 ms，AUTOINDEX 约 6–7 ms。",
+    "reference_contexts": [
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。"
+    ],
+    "response": "102.49 ms − 6.5 ms ≈ 95.99 ms（取 AUTOINDEX 的中间值 6–7 ms 为 6.5 ms）  \n但题目要求**仅根据上下文回答，不编造信息**。上下文中给出的是：\n\n- FLAT 的 P50 约 **102.49 ms**  \n- AUTOINDEX/HNSW/IVF_FLAT 约 **6–7 ms**（未指定具体值，是一个区间）\n\n因此，延迟差应表示为区间差：  \n102.49 − 7 = **95.49 ms**（最小差）  \n102.49 − 6 = **96.49 ms**（最大差）  \n\n但问题问“差多少”，是求一个确定数值，而上下文未提供 AUTOINDEX 的精确 P50 值，仅给范围。严格遵循「不编造」原则，不能自行取中值或四舍五入。\n\n故最稳妥、符合上下文的表述是：  \n**约 95.49–96.49 ms**（即 102.49 ms 减去 6–7 ms 所得区间）\n\n但注意：原上下文用“约”描述两者，说明均为近似值；且问题未要求保留区间，而常规理解“差多少”期待一个数值。然而——RAGAS 指令强调**不可编造**，因此不能擅自选 6.5 或其他值。\n\n再审上下文原文：  \n> “FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms”\n\n它将 AUTOINDEX 与 HNSW/IVF_FLAT 并列并共用同一范围“6–7 ms”，未单独给出 AUTOINDEX 的更精确值。\n\n因此，**无法从上下文中得出唯一确定的差值**，但可合法推导出：  \n差值在 **约 95.49 ms 到 约 96.49 ms 之间**。\n\n不过，题目要求“仅根据上下文回答”，且示例风格为简洁数值回答。观察上下文本身使用“约”，允许合理近似表达。\n\n最忠实于原文的计算是：  \n102.49 − 6.5 = 95.99 → 但 6.5 是编造的（原文没提）  \n→ 不可取。\n\n可行方案：用原文的表述方式类比作答。原文说“约 102.49 ms”和“约 6–7 ms”，那么差可表述为：  \n**约 95.5–96.5 ms**\n\n但更简洁、且完全基于原文数字的表达是：  \n**约 95.49–96.49 ms**\n\n然而，所有选项中，最符合“不编造”且直接可算的是：  \n**102.49 − 7 = 95.49 ms（最小可能差）**？不对，差越大越慢，FLAT 更慢，所以差是正数，但“差多少”通常指绝对差，而此处明显 FLAT 慢，所以是 FLAT 减 AUTOINDEX。\n\n但问题没指定顺序，只说“FLAT 和 AUTOINDEX 的 P50 延迟差”，数学上 |102.49 − (6–7)| = 95.49–96.49 ms。\n\n综上，唯一不编造、完全源自上下文的回答是：  \n**约 95.49–96.49 ms**\n\n但注意：原始上下文数字 102.49 有两位小数，6–7 是整数范围，结果保留一位小数更合理（匹配精度）。\n\n→ 102.49 − 7 = 95.49 → 约 **95.5 ms**（下界）  \n→ 102.49 − 6 = 96.49 → 约 **96.5 ms**（上界）\n\n所以最终答案应为：  \n**约 95.5–96.5 ms**\n\n但再看指令：“若上下文不足以回答，直接回复「不知道」”。\n\n是否“不足”？  \n上下文提供了两个明确数值范围：一个点值（102.49），一个区间（6–7）。差可确定为一个区间，因此**足以回答**，只需如实呈现该区间。\n\n✅ 正确回答：  \n**约 95.5–96.5 ms**  \n\n（因 102.49 − 7 = 95.49 ≈ 95.5，102.49 − 6 = 96.49 ≈ 96.5，符合“约”的表述习惯，且未引入新数字）\n\n---  \n回答：  \n约 95.5–96.5 ms",
+    "retrieved_contexts": [
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。",
+      "Milvus 的 filter 表达式在向量检索时做标量过滤；当候选不足时可能返回少于 limit 的结果，可配合分区或分区键缩小扫描范围。",
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "retrieved_doc_ids": [
+      "D01",
+      "D02",
+      "D05"
+    ],
+    "user_input": "10 万向量下 FLAT 和 AUTOINDEX 的 P50 延迟差多少？"
+  },
+  {
+    "qid": "Q02",
+    "reference": "优先 AUTOINDEX，追求精确召回可用 FLAT。",
+    "reference_contexts": [
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。"
+    ],
+    "response": "中小规模优先 AUTOINDEX。",
+    "retrieved_contexts": [
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。",
+      "Milvus 的 filter 表达式在向量检索时做标量过滤；当候选不足时可能返回少于 limit 的结果，可配合分区或分区键缩小扫描范围。",
+      "EmbList 需先建 emb_list[emb] 向量索引，检索结果带 offset 标识行内第几个向量；StructArray 可原样读写但子字段过滤表达式在 3.0.7 不被解析。"
+    ],
+    "retrieved_doc_ids": [
+      "D01",
+      "D02",
+      "D15"
+    ],
+    "user_input": "中小规模向量索引一般优先选什么？"
+  },
+  {
+    "qid": "Q03",
+    "reference": "可能返回少于 limit 的结果，可配合分区或分区键缩小范围。",
+    "reference_contexts": [
+      "Milvus 的 filter 表达式在向量检索时做标量过滤；当候选不足时可能返回少于 limit 的结果，可配合分区或分区键缩小扫描范围。"
+    ],
+    "response": "filter 候选不足时可能返回少于 limit 的结果。",
+    "retrieved_contexts": [
+      "Milvus 的 filter 表达式在向量检索时做标量过滤；当候选不足时可能返回少于 limit 的结果，可配合分区或分区键缩小扫描范围。",
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。",
+      "服务端排序下推使用 order_by_fields=[{'field':'price','order':'desc'}]，字符串 order_by 会被忽略；下推只在 ANN 候选内重排，不扩大候选集。"
+    ],
+    "retrieved_doc_ids": [
+      "D02",
+      "D10",
+      "D12"
+    ],
+    "user_input": "filter 候选不足时会发生什么？"
+  },
+  {
+    "qid": "Q04",
+    "reference": "支持 RRFRanker(k=60) 与 WeightedRanker，RRF 按倒数排名融合。",
+    "reference_contexts": [
+      "hybrid_search 接受多路 AnnSearchRequest 与 RRFRanker(k=60) 或 WeightedRanker；RRF 按倒数排名融合，不依赖各路原始分数尺度。"
+    ],
+    "response": "RRFRanker(k=60) 或 WeightedRanker",
+    "retrieved_contexts": [
+      "hybrid_search 接受多路 AnnSearchRequest 与 RRFRanker(k=60) 或 WeightedRanker；RRF 按倒数排名融合，不依赖各路原始分数尺度。",
+      "SearchAggregation 的结果在 SearchResult.agg_buckets 中，与 group_by_field 互斥；group_by_field 必须作为 search 的顶层参数传入。",
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。"
+    ],
+    "retrieved_doc_ids": [
+      "D03",
+      "D13",
+      "D01"
+    ],
+    "user_input": "hybrid_search 支持哪些 ranker？"
+  },
+  {
+    "qid": "Q05",
+    "reference": "因为 RRF 按倒数排名融合，而不是直接比较各路分数。",
+    "reference_contexts": [
+      "hybrid_search 接受多路 AnnSearchRequest 与 RRFRanker(k=60) 或 WeightedRanker；RRF 按倒数排名融合，不依赖各路原始分数尺度。"
+    ],
+    "response": "因为 RRF（Reciprocal Rank Fusion）按倒数排名融合，仅使用各路检索结果的排序位置（rank），而非原始分数值。",
+    "retrieved_contexts": [
+      "hybrid_search 接受多路 AnnSearchRequest 与 RRFRanker(k=60) 或 WeightedRanker；RRF 按倒数排名融合，不依赖各路原始分数尺度。",
+      "FunctionChain(stage=FunctionChainStage.L2_RERANK).sort(by='score',desc=True).limit(5) 在 3.0.7 上真正改变 TopK；L1_RERANK 接受但不重排。",
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "retrieved_doc_ids": [
+      "D03",
+      "D14",
+      "D05"
+    ],
+    "user_input": "RRF 融合为什么不依赖原始分数尺度？"
+  },
+  {
+    "qid": "Q06",
+    "reference": "文本字段需开启 enable_analyzer，并映射到 SPARSE_FLOAT_VECTOR。",
+    "reference_contexts": [
+      "建表时声明 FunctionType.BM25 将 VARCHAR 文本映射到 SPARSE_FLOAT_VECTOR，文本字段需开启 enable_analyzer，稀疏向量索引使用 SPARSE_INVERTED_INDEX 与 metric_type=BM25。"
+    ],
+    "response": "BM25 Function 要求文本字段为 VARCHAR 类型，并需开启 `enable_analyzer`；建表时需声明 `FunctionType.BM25`，将该 VARCHAR 字段映射到 `SPARSE_FLOAT_VECTOR`，且稀疏向量索引须使用 `SPARSE_INVERTED_INDEX` 并指定 `metric_type=BM25`。",
+    "retrieved_contexts": [
+      "建表时声明 FunctionType.BM25 将 VARCHAR 文本映射到 SPARSE_FLOAT_VECTOR，文本字段需开启 enable_analyzer，稀疏向量索引使用 SPARSE_INVERTED_INDEX 与 metric_type=BM25。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。",
+      "EmbList 需先建 emb_list[emb] 向量索引，检索结果带 offset 标识行内第几个向量；StructArray 可原样读写但子字段过滤表达式在 3.0.7 不被解析。"
+    ],
+    "retrieved_doc_ids": [
+      "D04",
+      "D11",
+      "D15"
+    ],
+    "user_input": "BM25 Function 对文本字段有什么要求？"
+  },
+  {
+    "qid": "Q07",
+    "reference": "SPARSE_INVERTED_INDEX 与 metric_type=BM25。",
+    "reference_contexts": [
+      "建表时声明 FunctionType.BM25 将 VARCHAR 文本映射到 SPARSE_FLOAT_VECTOR，文本字段需开启 enable_analyzer，稀疏向量索引使用 SPARSE_INVERTED_INDEX 与 metric_type=BM25。"
+    ],
+    "response": "SPARSE_INVERTED_INDEX 和 BM25",
+    "retrieved_contexts": [
+      "建表时声明 FunctionType.BM25 将 VARCHAR 文本映射到 SPARSE_FLOAT_VECTOR，文本字段需开启 enable_analyzer，稀疏向量索引使用 SPARSE_INVERTED_INDEX 与 metric_type=BM25。",
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。",
+      "Milvus 的 filter 表达式在向量检索时做标量过滤；当候选不足时可能返回少于 limit 的结果，可配合分区或分区键缩小扫描范围。"
+    ],
+    "retrieved_doc_ids": [
+      "D04",
+      "D01",
+      "D02"
+    ],
+    "user_input": "稀疏向量索引用什么 index_type 和 metric_type？"
+  },
+  {
+    "qid": "Q08",
+    "reference": "都能立即查到；stats.row_count 反映已写入行数而不扣除删除。",
+    "reference_contexts": [
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "response": "是的，单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入。",
+    "retrieved_contexts": [
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。",
+      "10 万条 128 维向量实测中，FLAT 的 P50 检索约 102.49 ms，AUTOINDEX/HNSW/IVF_FLAT 约 6–7 ms；中小规模优先 AUTOINDEX，追求精确召回可用 FLAT。",
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。"
+    ],
+    "retrieved_doc_ids": [
+      "D05",
+      "D01",
+      "D07"
+    ],
+    "user_input": "单机 standalone 四档一致性在 insert 后都能立即查到吗？"
+  },
+  {
+    "qid": "Q09",
+    "reference": "不能，它反映已写入行数，不扣除删除。",
+    "reference_contexts": [
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "response": "不能。  \nstats.row_count 反映已写入行数，**不扣除删除**，因此它包含已被逻辑删除但尚未被清理的行，不能等同于当前有效行数。",
+    "retrieved_contexts": [
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。",
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。"
+    ],
+    "retrieved_doc_ids": [
+      "D05",
+      "D07",
+      "D11"
+    ],
+    "user_input": "stats.row_count 能当当前有效行数吗？"
+  },
+  {
+    "qid": "Q10",
+    "reference": "delete 写 delta log，flush 后查询视图收敛。",
+    "reference_contexts": [
+      "delete 写 delta log，flush 后查询视图收敛到 400 行；client.compact() 提交 compaction 任务并由 get_compaction_state 轮询至 Completed。"
+    ],
+    "response": "delete 写 delta log，flush 后查询视图收敛到 400 行。",
+    "retrieved_contexts": [
+      "delete 写 delta log，flush 后查询视图收敛到 400 行；client.compact() 提交 compaction 任务并由 get_compaction_state 轮询至 Completed。",
+      "Snapshot 是 Segment 级引用计数的只读时间点视图，支持 create/list/describe/pin/unpin/restore/drop；快照不是备份，drop 后对象由 GC 回收。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。"
+    ],
+    "retrieved_doc_ids": [
+      "D06",
+      "D08",
+      "D11"
+    ],
+    "user_input": "delete 后查询视图什么时候收敛？"
+  },
+  {
+    "qid": "Q11",
+    "reference": "通过 get_compaction_state 轮询至 Completed。",
+    "reference_contexts": [
+      "delete 写 delta log，flush 后查询视图收敛到 400 行；client.compact() 提交 compaction 任务并由 get_compaction_state 轮询至 Completed。"
+    ],
+    "response": "通过调用 `get_compaction_state` 轮询，直至其返回状态为 `Completed`。",
+    "retrieved_contexts": [
+      "delete 写 delta log，flush 后查询视图收敛到 400 行；client.compact() 提交 compaction 任务并由 get_compaction_state 轮询至 Completed。",
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。",
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。"
+    ],
+    "retrieved_doc_ids": [
+      "D06",
+      "D05",
+      "D09"
+    ],
+    "user_input": "如何确认 compaction 完成？"
+  },
+  {
+    "qid": "Q12",
+    "reference": "设置 common.storage.useLoonFFI=true 后支持 DataType.TEXT。",
+    "reference_contexts": [
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。"
+    ],
+    "response": "common.storage.useLoonFFI=true",
+    "retrieved_contexts": [
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。",
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。",
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。"
+    ],
+    "retrieved_doc_ids": [
+      "D11",
+      "D07",
+      "D09"
+    ],
+    "user_input": "开启 Storage V3 需要哪个配置？"
+  },
+  {
+    "qid": "Q13",
+    "reference": "可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。",
+    "reference_contexts": [
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。"
+    ],
+    "response": "在 MinIO 中能看到 `_data/*.parquet`、`_metadata/manifest-1.avro` 与 `_stats/*` 文件。",
+    "retrieved_contexts": [
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。",
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。"
+    ],
+    "retrieved_doc_ids": [
+      "D07",
+      "D11",
+      "D09"
+    ],
+    "user_input": "Storage V3 在 MinIO 里能看到哪些文件？"
+  },
+  {
+    "qid": "Q14",
+    "reference": "Snapshot 是 Segment 级只读时间点视图，不是备份，drop 后对象由 GC 回收。",
+    "reference_contexts": [
+      "Snapshot 是 Segment 级引用计数的只读时间点视图，支持 create/list/describe/pin/unpin/restore/drop；快照不是备份，drop 后对象由 GC 回收。"
+    ],
+    "response": "Snapshot 不是备份。",
+    "retrieved_contexts": [
+      "Snapshot 是 Segment 级引用计数的只读时间点视图，支持 create/list/describe/pin/unpin/restore/drop；快照不是备份，drop 后对象由 GC 回收。",
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。"
+    ],
+    "retrieved_doc_ids": [
+      "D08",
+      "D09",
+      "D11"
+    ],
+    "user_input": "Snapshot 和备份是什么关系？"
+  },
+  {
+    "qid": "Q15",
+    "reference": "刷新后需 release_collection 与 load_collection 才能看到新增数据。",
+    "reference_contexts": [
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。"
+    ],
+    "response": "因为外部集合通过 `create_schema(external_source=..., external_spec=...)` 直接指向 MinIO/S3 上的 Parquet 文件，其元数据和数据文件的变更（如新增 Parquet 文件）不会被自动感知；刷新（refresh）仅更新内部元数据快照，但实际数据加载状态未同步。必须显式执行 `release_collection` 释放当前加载状态，再执行 `load_collection` 重新加载——此时才会读取外部存储中最新的 Parquet 文件列表并纳入查询范围，从而看到新增数据。",
+    "retrieved_contexts": [
+      "外部集合通过 create_schema(external_source=..., external_spec=...) 直接指向 MinIO/S3 上的 Parquet；刷新后需 release_collection 与 load_collection 才能看到新增数据。",
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。",
+      "delete 写 delta log，flush 后查询视图收敛到 400 行；client.compact() 提交 compaction 任务并由 get_compaction_state 轮询至 Completed。"
+    ],
+    "retrieved_doc_ids": [
+      "D09",
+      "D10",
+      "D06"
+    ],
+    "user_input": "外部集合新增数据后为什么要 release/load？"
+  },
+  {
+    "qid": "Q16",
+    "reference": "add_collection_field 需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填。",
+    "reference_contexts": [
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。"
+    ],
+    "response": "在线加字段需设置 `nullable=True`，旧数据该字段值为 NULL，可通过 upsert 回填。",
+    "retrieved_contexts": [
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。",
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。",
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "retrieved_doc_ids": [
+      "D10",
+      "D11",
+      "D05"
+    ],
+    "user_input": "在线加字段有什么约束？"
+  },
+  {
+    "qid": "Q17",
+    "reference": "不能，drop 后不可再按该字段过滤。",
+    "reference_contexts": [
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。"
+    ],
+    "response": "不能。drop_collection_field 后不可再按该字段过滤。",
+    "retrieved_contexts": [
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。",
+      "Snapshot 是 Segment 级引用计数的只读时间点视图，支持 create/list/describe/pin/unpin/restore/drop；快照不是备份，drop 后对象由 GC 回收。",
+      "服务端排序下推使用 order_by_fields=[{'field':'price','order':'desc'}]，字符串 order_by 会被忽略；下推只在 ANN 候选内重排，不扩大候选集。"
+    ],
+    "retrieved_doc_ids": [
+      "D10",
+      "D08",
+      "D12"
+    ],
+    "user_input": "drop_collection_field 后还能按该字段过滤吗？"
+  },
+  {
+    "qid": "Q18",
+    "reference": "不支持对 TEXT 建用户标量索引。",
+    "reference_contexts": [
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。"
+    ],
+    "response": "不支持。",
+    "retrieved_contexts": [
+      "TEXT 字段在 Storage V3 下可写入并原样读回 70000 字符；不支持对 TEXT 建用户标量索引，一次查询带 output_fields 通常快于两段式回表。",
+      "建表时声明 FunctionType.BM25 将 VARCHAR 文本映射到 SPARSE_FLOAT_VECTOR，文本字段需开启 enable_analyzer，稀疏向量索引使用 SPARSE_INVERTED_INDEX 与 metric_type=BM25。",
+      "开启 common.storage.useLoonFFI=true 后支持 DataType.TEXT；MinIO 中可见 _data/*.parquet、_metadata/manifest-1.avro 与 _stats/*。"
+    ],
+    "retrieved_doc_ids": [
+      "D11",
+      "D04",
+      "D07"
+    ],
+    "user_input": "TEXT 字段能建用户标量索引吗？"
+  },
+  {
+    "qid": "Q19",
+    "reference": "order_by_fields=[{'field':'price','order':'desc'}]；字符串 order_by 会被忽略。",
+    "reference_contexts": [
+      "服务端排序下推使用 order_by_fields=[{'field':'price','order':'desc'}]，字符串 order_by 会被忽略；下推只在 ANN 候选内重排，不扩大候选集。"
+    ],
+    "response": "服务端排序下推的正确参数是 `order_by_fields=[{'field':'price','order':'desc'}]`。",
+    "retrieved_contexts": [
+      "服务端排序下推使用 order_by_fields=[{'field':'price','order':'desc'}]，字符串 order_by 会被忽略；下推只在 ANN 候选内重排，不扩大候选集。",
+      "FunctionChain(stage=FunctionChainStage.L2_RERANK).sort(by='score',desc=True).limit(5) 在 3.0.7 上真正改变 TopK；L1_RERANK 接受但不重排。",
+      "单机 standalone 上 Strong、Bounded、Session、Eventually 四档一致性在 insert 后均可立即查到写入；stats.row_count 反映已写入行数，不扣除删除。"
+    ],
+    "retrieved_doc_ids": [
+      "D12",
+      "D14",
+      "D05"
+    ],
+    "user_input": "服务端排序下推的正确参数是什么？"
+  },
+  {
+    "qid": "Q20",
+    "reference": "不能，两者互斥；聚合结果在 agg_buckets 中，group_by_field 须作为顶层参数。",
+    "reference_contexts": [
+      "SearchAggregation 的结果在 SearchResult.agg_buckets 中，与 group_by_field 互斥；group_by_field 必须作为 search 的顶层参数传入。"
+    ],
+    "response": "不能。",
+    "retrieved_contexts": [
+      "SearchAggregation 的结果在 SearchResult.agg_buckets 中，与 group_by_field 互斥；group_by_field 必须作为 search 的顶层参数传入。",
+      "add_collection_field 增加字段需 nullable=True，旧数据该字段为 NULL，可通过 upsert 回填；drop_collection_field 后不可再按该字段过滤。",
+      "hybrid_search 接受多路 AnnSearchRequest 与 RRFRanker(k=60) 或 WeightedRanker；RRF 按倒数排名融合，不依赖各路原始分数尺度。"
+    ],
+    "retrieved_doc_ids": [
+      "D13",
+      "D10",
+      "D03"
+    ],
+    "user_input": "SearchAggregation 和 group_by_field 能同时用吗？"
+  }
+]

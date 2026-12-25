@@ -1,0 +1,22 @@
+{
+  "collection": "demo_storage_probe",
+  "database": "(default)",
+  "search_top2": [
+    {
+      "distance": 1.0,
+      "id": 0,
+      "label": "storage-000"
+    },
+    {
+      "distance": 0.900558,
+      "id": 42,
+      "label": "storage-042"
+    }
+  ],
+  "server_version": "3.0.7",
+  "stats": {
+    "row_count": 50
+  },
+  "status": "ok",
+  "uri": "http://127.0.0.1:29530"
+}
