@@ -1,14 +1,13 @@
 # Milvus 工程实践·演示代码
 
 专栏地址：https://blog.csdn.net/u012470019/category_13232934.html
-源码地址：https://github.com/crazylong/milvus_code
 
 配合 CSDN 专栏「Milvus 工程实践」的可复现演示仓库：每篇文章对应 `experiments/NN_*.py` 与 `evidence/NN/`，
 所有数字、耗时、召回率与日志片段都可以从 `evidence/` 复算。仓库不是产品，只用于教学演示。
 
 ## 运行环境
 
-- 远程服务器：`ssh aliyun`，代码目录 `/opt/code/milvus_code`（本地通过 `scripts/sync.sh` 同步）
+- 代码目录 `/opt/code/milvus_code`（本地通过 `scripts/sync.sh` 同步）
 - Milvus 服务端：`milvusdb/milvus:v3.0.7`（standalone，19530 / 9091）
 - Python：`3.13.18`，基础环境 `/opt/envs/milvus`，已装 `pymilvus==3.0.5`
 - 其他环境：`/opt/envs/milvus-embed`、`/opt/envs/milvus-eval`、`/opt/envs/milvus-lite`（按需）
